@@ -32,11 +32,15 @@ En la VM, los documentos están en `/var/lib/receipts/documents`. Los archivos d
    curl -kv --tlsv1.2 --tls-max 1.2 https://$IP/health
    ```
 
-**Esperado**: los SHA-256 coinciden y la conexión sin cifrar falla. Con TLS 1.1, el servidor rechaza la
+**Esperado**: los SHA-256 coinciden. Sin cifrar no se entrega contenido: `curl` termina con error y sin
+código HTTP, aunque el puerto 80 acepte la conexión TCP. Con TLS 1.1, el servidor rechaza la
 conexión con una alerta, como `alert protocol version`; con TLS 1.2 responde `200`.
 
 Un error como `no protocols available` no sirve como evidencia: indica que el cliente bloqueó TLS 1.1 antes
 de enviar la solicitud, como hace OpenSSL 3. El `curl` incluido en macOS sí la envía.
+
+*Ajuste del 2026-12-29, posterior a la ejecución*: antes decía que la conexión sin cifrar falla. Se precisó
+porque el puerto 80 acepta la conexión TCP y la corta sin entregar contenido.
 
 ## P2. Sin acceso directo (FR-004, FR-005)
 
@@ -54,9 +58,15 @@ de enviar la solicitud, como hace OpenSSL 3. El `curl` incluido en macOS sí la 
 7. Abrir el mismo túnel con la identidad autorizada.
 8. Quitar los permisos y eliminar la cuenta temporal.
 
-**Esperado**: solo responde el puerto 443. El paso 3 entra con el usuario de OS Login. El
+**Esperado**: la VM no tiene IP externa. En la dirección del balanceador solo el puerto 443 entrega el
+servicio; el 80 también aparece abierto, pero no entrega contenido
+([documentación](https://docs.cloud.google.com/load-balancing/docs/https/request-distribution#open_ports)).
+El paso 3 entra con el usuario de OS Login. El
 paso 5 funciona, el paso 6 falla con un error de IAP (4033) y el paso 7 abre el túnel. El 4033 también
 aparece si la VM no existe o está apagada; los pasos 5 y 7 descartan esas causas.
+
+*Ajuste del 2026-12-29, posterior a la ejecución*: antes decía que solo responde el puerto 443. Se precisó
+porque los balanceadores externos globales siempre muestran abiertos los puertos 80 y 443.
 
 ## P3. Conservación (FR-006 a FR-010)
 
