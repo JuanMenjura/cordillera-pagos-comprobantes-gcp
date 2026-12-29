@@ -32,3 +32,33 @@ variable "vm_service_account_email" {
   description = "Identidad de la VM, creada por el bootstrap"
   type        = string
 }
+
+variable "zone" {
+  description = "Zona de la VM"
+  type        = string
+}
+
+variable "machine_type" {
+  description = "Tipo de VM"
+  type        = string
+}
+
+variable "boot_image" {
+  description = "Imagen exacta de Debian 12"
+  type        = string
+}
+
+variable "boot_disk_size_gb" {
+  description = "Tamaño del disco en GB"
+  type        = number
+}
+
+variable "local_retention_days" {
+  description = "Días que un documento copiado permanece en el disco"
+  type        = number
+}
+
+variable "certificate_name" {
+  description = "Certificado cargado por el bootstrap"
+  type        = string
+}
