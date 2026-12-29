@@ -7,10 +7,11 @@ Herramientas: Claude y Claude Code, con GitHub Spec Kit. Se usaron para redactar
 
 | Paso | Decisión del autor | Corrección asistida | Corrección a mano |
 |---|---|---|---|
-| Constitución | Definir los 10 principios. Exceptuar del principio I los cambios que no alteran requisitos | Principio IX: etiquetas de costo en español. Motivo de la excepción, versión 1.1.0 y retiro del informe temporal. Principios II y VII: admitir incidentes del caso como origen de un requisito | Excepción del principio I |
+| Constitución | Aprobar los 10 principios. Exceptuar del principio I los cambios que no alteran requisitos | Principio IX: etiquetas de costo en español. Motivo de la excepción, versión 1.1.0 y retiro del informe temporal. Principios II y VII: admitir incidentes del caso como origen de un requisito | Excepción del principio I |
 | Especificación | Retirar del servidor los documentos con más de 7 días y copia confirmada, y leer los demás desde la copia. Aceptar FR-010, S9, el volumen de marzo en S2 y dejar fuera la migración | FR-014, FR-020, historia 3, casos límite, trazabilidad, criterios de éxito, S7, S9, limitaciones y alcance | - |
 | Plan | Google Cloud, us-central1, desplegar para verificar, limitar el gasto, descartar e2-medium y aprobar D1 a D15 | Tipo de máquina, costo y riesgos | - |
 | Tareas | Tareas pequeñas con su requisito; pipeline después de la red, para validar cada bloque en la nube | Orden de las fases y destrucción al final | - |
 | Análisis | Corregir los 13 hallazgos antes de escribir código y probar el acceso no autorizado con una cuenta de servicio temporal | Permisos de la identidad de apply, retención de 1827 días, criterio de copia, prueba de pérdida de la VM, excepciones a FR-015 y permisos de la identidad de plan | - |
 | Bootstrap | Script repetible que muestra la cuenta y el proyecto antes de confirmar; escribirlo sin ejecutarlo. Un proyecto por ambiente, centro de costo `pagos`, aprobación en el environment y certificado de 365 días | Eliminar la red default | Reintento en la consulta de cuota |
 | Red | Escribir la regla del balanceador | - | Regla de firewall del puerto 8080 |
+| Pipeline | Permisos mínimos por job, acciones fijadas por SHA y un único comentario del plan | - | Justificación de la excepción de Checkov |
