@@ -17,14 +17,14 @@ cuál sirve cada tarea, porque la red, el bucket y la VM sirven a varias.
 
 **Objetivo**: estado remoto, identidades y certificado listos.
 
-- [ ] T001 Crear `bootstrap/bootstrap.sh` con sus parámetros, que muestre la cuenta y el proyecto activos, pida confirmación y habilite las API. Debe poder repetirse sin duplicar recursos (FR-018)
-- [ ] T002 Agregar a `bootstrap/bootstrap.sh` el bucket de estado: privado, versionado, con acceso uniforme y con las cuatro etiquetas de costo, según D9 (FR-017, FR-018)
-- [ ] T003 [US5] Agregar a `bootstrap/bootstrap.sh` la federación de identidad, limitada al identificador numérico del repositorio, según D10 (FR-015)
-- [ ] T004 [US5] Agregar a `bootstrap/bootstrap.sh` las identidades de plan y de apply, solo con los permisos de D11. La de plan no puede leer documentos (FR-015)
-- [ ] T005 [US4] Agregar a `bootstrap/bootstrap.sh` la identidad de la VM, sin roles en el proyecto, el permiso de la identidad de apply para usarla y los accesos del administrador por IAP y OS Login (FR-005)
-- [ ] T006 [US1] Agregar a `bootstrap/bootstrap.sh` el certificado autofirmado: crear la llave en una carpeta temporal, cargarlo y borrar la llave, según D8 (FR-003)
-- [ ] T007 Agregar a `bootstrap/bootstrap.sh` la consulta de cuota N2D en la región, con aviso si no alcanza (FR-018)
-- [ ] T008 Escribir `bootstrap/README.md`: requisitos, ejecución, protección de `main`, environment `dev`, variables del repositorio y retiro del bootstrap (FR-015, FR-018)
+- [X] T001 Crear `bootstrap/bootstrap.sh` con sus parámetros, que muestre la cuenta y el proyecto activos, pida confirmación y habilite las API. Debe poder repetirse sin duplicar recursos (FR-018)
+- [X] T002 Agregar a `bootstrap/bootstrap.sh` el bucket de estado: privado, versionado, con acceso uniforme y con las cuatro etiquetas de costo, según D9 (FR-017, FR-018)
+- [X] T003 [US5] Agregar a `bootstrap/bootstrap.sh` la federación de identidad, limitada al identificador numérico del repositorio, según D10 (FR-015)
+- [X] T004 [US5] Agregar a `bootstrap/bootstrap.sh` las identidades de plan y de apply, solo con los permisos de D11. La de plan no puede leer documentos (FR-015)
+- [X] T005 [US4] Agregar a `bootstrap/bootstrap.sh` la identidad de la VM, sin roles en el proyecto, el permiso de la identidad de apply para usarla y los accesos del administrador por IAP y OS Login (FR-005)
+- [X] T006 [US1] Agregar a `bootstrap/bootstrap.sh` el certificado autofirmado: crear la llave en una carpeta temporal, cargarlo y borrar la llave, según D8 (FR-003)
+- [X] T007 Agregar a `bootstrap/bootstrap.sh` la consulta de cuota N2D en la región, con aviso si no alcanza (FR-018)
+- [X] T008 Escribir `bootstrap/README.md`: requisitos, ejecución, protección de `main`, environment `dev`, variables del repositorio y retiro del bootstrap (FR-015, FR-018)
 - [ ] T009 Ejecutar `bootstrap/bootstrap.sh` y registrar cuánto tarda, para P7. Aprobación (FR-018)
 
 **Verificación**: una segunda ejecución no crea ni cambia nada, y no queda ninguna llave en el disco.
@@ -78,7 +78,7 @@ cuál sirve cada tarea, porque la red, el bucket y la VM sirven a varias.
 
 **Objetivo**: servidor reemplazable que copia, retira y entrega documentos.
 
-- [ ] T034 [US3] Elegir la imagen exacta de Debian 12 y fijarla en `boot_image`, declarada en `environments/dev/variables.tf` y `environments/dev/terraform.tfvars`. Comprobar Python 3 con una VM temporal con las cuatro etiquetas de costo, también en su disco, sin IP pública ni identidad, cuyo script de arranque imprime la versión en la consola serie. Borrarla al terminar, junto con su red si hubo que crearla. Aprobación (FR-011)
+- [ ] T034 [US3] Elegir la imagen exacta de Debian 12 y fijarla en `boot_image`, declarada en `environments/dev/variables.tf` y `environments/dev/terraform.tfvars`. Comprobar Python 3 con una VM temporal con las cuatro etiquetas de costo, también en su disco, sin IP pública ni identidad, cuyo script de arranque imprime la versión en la consola serie. Borrarla al terminar, junto con su red si hubo que crearla. Al terminar, borrar la red `default` del proyecto y sus reglas de firewall, porque permite SSH y ninguna necesidad la pide. Aprobación (FR-004, FR-011)
 - [ ] T035 [P] [US1] Crear `modules/receipt_service/files/server.py` con `/health` y la entrega desde el disco, según el [contrato HTTP](./contracts/http.md). Validar la ruta con `data-model.md`: `Documento.Tipo`, `Documento.Fecha` y `Documento.Nombre` (FR-001)
 - [ ] T036 [US3] Agregar a `modules/receipt_service/files/server.py` la lectura desde el bucket cuando el documento no está en disco, según D15 (FR-014)
 - [ ] T037 [P] [US2] Crear `modules/receipt_service/files/sync_documents.sh`: cada minuto, carpetas con archivos modificados en la última hora; cada hora, todas las del disco. Omitir lo modificado en el último minuto y no reemplazar objetos, según D5 (`data-model.md`, `Documento.Contenido` y `Copia conservada.Fecha de copia`) (FR-006, FR-009)
