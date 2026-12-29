@@ -9,11 +9,12 @@ Después del bootstrap y **antes del apply**.
 
 1. Crear una cuenta de servicio temporal con el mismo rol y la misma condición que la identidad de apply.
 2. Con esa identidad, leer la política del proyecto.
-3. Con esa identidad, intentar asignarse `roles/viewer`.
-4. Quitar sus permisos y eliminarla.
+3. Con esa identidad, guardar la misma política sin cambios.
+4. Con esa identidad, intentar asignarse `roles/viewer`.
+5. Quitar sus permisos y eliminarla.
 
-**Esperado**: el bootstrap acepta la condición, el paso 2 funciona y el paso 3 se rechaza. El paso 2 descarta que el
-rechazo se deba a permisos que aún no se activan.
+**Esperado**: el bootstrap acepta la condición, los pasos 2 y 3 funcionan y el paso 4 se rechaza. El paso 3 descarta que
+la condición rechace todo, lo que también impediría activar el registro.
 
 ## P10. Solo las diferencias esperadas (FR-028)
 
@@ -69,6 +70,12 @@ La salida contiene correos: no se copia al repositorio sin retirarlos.
 
 ## P13. Costo (FR-029)
 
-Medir el volumen del registro tras un día completo y actualizar la tabla de [plan.md](./plan.md#costo-estimado).
+El ambiente se destruye el mismo día, así que no hay un día completo de registro. Se mide lo disponible y se extrapola.
+
+1. Contar las entradas del registro y su tamaño desde el apply hasta la prueba, y anotar cuántas horas cubre.
+2. Extrapolar las horas medidas a un mes de 730 horas.
+3. Multiplicar el tamaño medio de una entrada por las 12.000 entradas por día que supone el plan. El ambiente de prueba
+   no tiene el tráfico del caso, así que el paso 2 solo no basta.
+4. Actualizar la tabla de [plan.md](./plan.md#costo-estimado) con el mayor de los dos, declarado como **estimado**.
 
 **Esperado**: USD 150 al mes o menos.

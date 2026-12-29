@@ -111,7 +111,7 @@ de su cambio de clase.
 | El intento rechazado de una persona puede quedar sin su correo (D17) | P12 usa una cuenta de servicio, que no se oculta | Declarado como límite de FR-027 en la especificación |
 | El cambio de clase del bucket temporal puede no ocurrir a tiempo | P11, el 2026-12-30 | Declararlo "sin observar" |
 | Los intentos anónimos pueden no quedar registrados (D17) | P12 | La especificación no lo promete |
-| El volumen del registro es una suposición | P13, con el volumen real | Recalcular el costo |
+| El volumen del registro es una suposición | P13, con las horas disponibles y extrapolado: sigue siendo un estimado | Recalcular el costo |
 
 ## Fuera de alcance
 
