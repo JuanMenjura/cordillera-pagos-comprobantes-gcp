@@ -80,8 +80,9 @@ están disponibles.
 
 ## P7. Reconstrucción (FR-018)
 
-Con el ambiente destruido, seguir solo la documentación del repositorio y medir el tiempo desde el
-bootstrap hasta que `/health` responde.
+Sin ambiente desplegado, seguir solo la documentación del repositorio. Sumar lo que tarda el bootstrap y
+lo que pasa entre la integración en `main` y la primera respuesta de `/health`. El primer despliegue sirve
+como medición si no necesitó correcciones.
 
 **Esperado**: menos de 1 hora.
 
@@ -92,6 +93,8 @@ Cargar los componentes del [plan](./plan.md#costo-estimado) en la calculadora de
 **Esperado**: USD 150 al mes o menos.
 
 ## Cierre
+
+Solo a pedido del autor. Tras las pruebas, el ambiente queda desplegado.
 
 1. Integrar un pull request con `documents_deletable = true`.
 2. Ejecutar `destroy.yml` y aprobarlo.

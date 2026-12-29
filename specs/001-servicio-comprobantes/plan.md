@@ -80,6 +80,7 @@ environments/
     ├── backend.tf
     ├── main.tf              # Llama al módulo
     ├── variables.tf
+    ├── outputs.tf
     ├── terraform.tfvars
     └── versions.tf
 modules/
@@ -96,6 +97,7 @@ modules/
 ├── deploy.yml
 └── destroy.yml
 docs/
+├── resultados.md            # Evidencia de las pruebas
 └── uso-de-ia.md
 ```
 
@@ -106,11 +108,14 @@ que no duplica recursos.
 
 1. Bootstrap: estado, identidades y certificado.
 2. Red.
-3. Bucket de documentos.
-4. VM, aplicación, copia y retiro.
-5. Balanceador.
-6. Pipeline.
-7. Pruebas, medición de tiempos, costo y destrucción.
+3. Pipeline, con un pull request en borrador. Desde aquí, cada bloque recibe su plan en la nube.
+4. Bucket de documentos.
+5. VM, aplicación, copia y retiro.
+6. Balanceador.
+7. Despliegue: el primer apply ocurre al integrar en `main`. Los errores de creación se corrigen con un
+   pull request aparte.
+8. Pruebas, medición de tiempos y costo. Los resultados y el README van en un pull request posterior.
+9. Destrucción, solo a pedido del autor.
 
 ## Costo estimado
 
