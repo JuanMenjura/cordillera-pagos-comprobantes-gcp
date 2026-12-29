@@ -15,3 +15,4 @@ Herramientas: Claude y Claude Code, con GitHub Spec Kit. Se usaron para redactar
 | Bootstrap | Script repetible que muestra la cuenta y el proyecto antes de confirmar; escribirlo sin ejecutarlo. Un proyecto por ambiente, centro de costo `pagos`, aprobación en el environment y certificado de 365 días | Eliminar la red default | Reintento en la consulta de cuota |
 | Red | Escribir la regla del balanceador | - | Regla de firewall del puerto 8080 |
 | Pipeline | Permisos mínimos por job, acciones fijadas por SHA y un único comentario del plan | Crear el estado inicial en el bootstrap, sin ampliar permisos | Justificación de la excepción de Checkov |
+| Bucket | Escribir la retención y decidir la excepción de Checkov | - | Retención del bucket y justificación de CKV_GCP_62 |
