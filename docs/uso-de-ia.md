@@ -20,3 +20,4 @@ Herramientas: Claude y Claude Code, con GitHub Spec Kit. Se usaron para redactar
 | Balanceador | Exigir TLS 1.2 o superior y comprobar que TLS 1.1 se rechaza | Trazabilidad de FR-003 y prueba P1 | Política TLS 1.2 y FR-003 |
 | Especificación 002 | Archivar solo comprobantes, registrar también los rechazos, no cambiar dirección, descarga ni conservación, y limitar el plan a lo que explica la solicitud | - | - |
 | Plan 002 | Coldline a los 90 días solo para `comprobantes/`, auditoría de Cloud Storage activada desde Terraform con una condición que impide cambiar roles, y bucket temporal para observar un cambio de clase real | Limitación de FR-027 en la especificación y criterio "sin observar" en P11 | - |
+| Implementación 002 | Probar el bootstrap con `gcloud` simulado y estimar el volumen con las horas disponibles | Control en P9 y medición de P13 | Justificación de CKV_GCP_62 |
