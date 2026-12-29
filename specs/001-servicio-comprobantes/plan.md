@@ -104,6 +104,7 @@ modules/
     ├── load_balancer.tf
     ├── variables.tf
     ├── outputs.tf
+    ├── versions.tf
     └── files/               # Servidor web, copia, retiro y arranque
 .github/workflows/
 ├── pull-request.yml

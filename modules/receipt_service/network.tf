@@ -5,6 +5,7 @@ resource "google_compute_network" "main" {
 }
 
 resource "google_compute_subnetwork" "main" {
+  #checkov:skip=CKV_GCP_26:Ninguna necesidad pide registrar conexiones de red. Se activarían en producción para investigar incidentes.
   project                  = var.project_id
   name                     = "${var.environment}-receipts"
   region                   = var.region

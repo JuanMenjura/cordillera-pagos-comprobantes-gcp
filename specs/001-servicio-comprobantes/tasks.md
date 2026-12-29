@@ -49,12 +49,12 @@ cuál sirve cada tarea, porque la red, el bucket y la VM sirven a varias.
 
 **Objetivo**: cada bloque siguiente recibe su plan en la nube, según el [contrato del pipeline](./contracts/pipeline.md).
 
-- [ ] T019 [P] [US5] Crear `.tflint.hcl` para TFLint 0.66.0 con las reglas de Google 0.41.0 (FR-015)
-- [ ] T020 [P] [US5] Ejecutar Checkov 3.4.20 sobre `modules/receipt_service/` y corregir los hallazgos de la red, o justificar cada excepción junto al recurso (FR-015)
-- [ ] T021 [US5] Crear `.github/workflows/pull-request.yml` con formato, validación, TFLint 0.66.0 y Checkov 3.4.20, Terraform 1.17.3 y las acciones fijadas por SHA (FR-015)
-- [ ] T022 [US5] Agregar a `.github/workflows/pull-request.yml` el plan con la identidad de lectura, publicado como comentario (`data-model.md`, `Cambio de infraestructura.Efecto previsto`) (FR-015)
-- [ ] T023 [US5] Crear `.github/workflows/deploy.yml` con el plan guardado como artefacto de 1 día y una ejecución por ambiente a la vez. Debe indicar si el plan tiene cambios (FR-016)
-- [ ] T024 [US5] Agregar a `.github/workflows/deploy.yml` el apply del plan guardado, en el environment `dev` y con la identidad de apply. Si el plan no tiene cambios, se omiten la aprobación y el apply (`data-model.md`, `Cambio de infraestructura.Aprobador y fecha` y `Cambio de infraestructura.Resultado`) (FR-015, FR-016, FR-017)
+- [X] T019 [P] [US5] Crear `.tflint.hcl` para TFLint 0.66.0 con las reglas de Google 0.41.0 (FR-015)
+- [X] T020 [P] [US5] Ejecutar Checkov 3.4.20 sobre `modules/receipt_service/` y corregir los hallazgos de la red, o justificar cada excepción junto al recurso (FR-015)
+- [X] T021 [US5] Crear `.github/workflows/pull-request.yml` con formato, validación, TFLint 0.66.0 y Checkov 3.4.20, Terraform 1.17.3 y las acciones fijadas por SHA (FR-015)
+- [X] T022 [US5] Agregar a `.github/workflows/pull-request.yml` el plan con la identidad de lectura, publicado como comentario (`data-model.md`, `Cambio de infraestructura.Efecto previsto`) (FR-015)
+- [X] T023 [US5] Crear `.github/workflows/deploy.yml` con el plan guardado como artefacto de 1 día y una ejecución por ambiente a la vez. Debe indicar si el plan tiene cambios (FR-016)
+- [X] T024 [US5] Agregar a `.github/workflows/deploy.yml` el apply del plan guardado, en el environment `dev` y con la identidad de apply. Si el plan no tiene cambios, se omiten la aprobación y el apply (`data-model.md`, `Cambio de infraestructura.Aprobador y fecha` y `Cambio de infraestructura.Resultado`) (FR-015, FR-016, FR-017)
 - [ ] T025 [US5] Aplicar la protección de `main` y el environment `dev`, y crear las variables del repositorio, según `bootstrap/README.md`, y registrar cuánto tarda, para P7. Aprobación (`data-model.md`, `Cambio de infraestructura.Autor y contenido`) (FR-015, FR-017)
 - [ ] T026 [US5] Publicar la rama, abrir el pull request en borrador hacia `main` y revisar el plan de la red que publica `.github/workflows/pull-request.yml`. Aprobación (FR-015)
 
