@@ -1,12 +1,3 @@
-<!--
-Sync Impact Report
-- Version change: plantilla sin versión -> 1.0.0
-- Principios añadidos: I a X
-- Secciones añadidas: Core Principles, Governance
-- Secciones removidas: las dos secciones libres de la plantilla (sin contenido propio que añadir)
-- TODOs pendientes: ninguno
--->
-
 # Constitución de Cordillera Pagos: servicio de comprobantes
 
 ## Core Principles
@@ -19,11 +10,13 @@ especificación no describa.
 Se exceptúan los cambios que no alteran ningún requisito, como subir la versión de un proveedor.
 Aun así, esos cambios exigen un pull request con el plan revisado.
 
-Motivo: la intención se revisa antes que la implementación.
+Motivo: la intención se revisa antes que la implementación. El mantenimiento no cambia lo que el
+servicio debe hacer, pero puede afectar la infraestructura; por eso se revisa su plan.
 
 ### II. Trazabilidad de cada requisito
 
-Cada requisito DEBE trazarse a una necesidad, a un recurso y a una verificación.
+Cada requisito DEBE trazarse a una necesidad o a un incidente del caso, a un recurso y a una
+verificación.
 
 Motivo: permite demostrar por qué existe cada recurso y cómo se comprueba que cumple.
 
@@ -55,7 +48,7 @@ Motivo: el gasto se puede atribuir y filtrar.
 
 ### VII. Solo lo necesario
 
-Lo que no pide una necesidad NO se construye.
+Lo que no pide una necesidad o un incidente del caso NO se construye.
 
 Motivo: cada recurso adicional suma costo, superficie de ataque y mantenimiento.
 
@@ -91,4 +84,4 @@ Esta constitución prevalece sobre cualquier otra práctica del proyecto.
 - **Cumplimiento**: cada plan y cada pull request DEBEN verificarse contra estos principios. Toda
   excepción se justifica por escrito en el plan.
 
-**Version**: 1.0.1 | **Ratified**: 2026-12-28 | **Last Amended**: 2026-12-28
+**Version**: 1.1.0 | **Ratified**: 2026-12-28 | **Last Amended**: 2026-12-28
