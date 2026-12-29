@@ -43,6 +43,16 @@ sin contar el descuento por uso continuo. El tipo es una variable del módulo.
 
 - RECREATE exige `max_surge` en 0 y `max_unavailable` mayor que 0, y conserva el nombre de la instancia
   ([documentación](https://docs.cloud.google.com/compute/docs/instance-groups/rolling-out-updates-to-managed-instance-groups)).
+- El drenado de conexiones del balanceador se fija en 10 segundos. Antes de recrear una VM, el grupo espera
+  al menos el drenado completo más 60 segundos, aunque la VM no tenga conexiones
+  ([documentación](https://docs.cloud.google.com/compute/docs/instance-groups/autohealing-instances-in-migs)).
+  Sin declararlo, el proveedor de Terraform usa 300
+  ([código](https://github.com/hashicorp/terraform-provider-google/blob/v8.12.0/google/services/compute/resource_compute_backend_service.go)).
+  - **Medición del 2026-12-29, con 300 segundos**: al detener la aplicación (P4, caso A), el corte duró 532
+    segundos y no cumplió FR-012. Entre la orden de reparación (8:40:01) y el disco nuevo (8:46:04) pasaron
+    363 segundos, frente a los 360 que explica la documentación.
+  - **Efecto esperado con 10 segundos**: 290 segundos menos, un corte de unos 242. Se confirma al repetir P4.
+  - **Costo**: una descarga en curso tiene 10 segundos para terminar. Basta para un PDF de unos 200 KB.
 - `/health` no consulta el bucket. Si lo hiciera, una falla del bucket provocaría reemplazos continuos
   de una VM sana.
 - La imagen se fija por nombre, no por familia. Con la familia, una imagen nueva reemplazaría la VM en

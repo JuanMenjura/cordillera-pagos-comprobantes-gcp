@@ -37,6 +37,19 @@ N2D, se usa `machine_type = "e2-custom-2-4096"`.
 El certificado vence a los 365 días. Para renovarlo se carga otro con un nombre nuevo y se cambia
 `certificate_name` por pull request.
 
+### Permisos para el registro de accesos
+
+El registro de accesos se activa en la política de IAM del proyecto. El script crea dos roles
+personalizados para eso:
+
+| Rol | Identidad | Permite |
+|---|---|---|
+| `projectIamPolicyViewer` | Plan | Leer la política |
+| `projectAuditConfigEditor` | Apply | Leer y cambiar la política, con una condición que rechaza cualquier cambio de roles |
+
+En un ambiente que ya existe, el script se repite antes del apply que activa el registro. El motivo está en
+[D18](../specs/002-archivado-y-auditoria/research.md#d18-quién-activa-el-registro).
+
 ## Estado inicial
 
 Se ejecuta una vez, después del script y antes del primer pull request, con el bucket de estado ya escrito

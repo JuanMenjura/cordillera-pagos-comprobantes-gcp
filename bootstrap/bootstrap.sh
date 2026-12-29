@@ -97,6 +97,7 @@ gcloud services enable \
   iam.googleapis.com \
   iamcredentials.googleapis.com \
   iap.googleapis.com \
+  logging.googleapis.com \
   oslogin.googleapis.com \
   storage.googleapis.com \
   sts.googleapis.com
@@ -141,6 +142,8 @@ ensure_service_account "$PLAN_SA"
 ensure_role receiptBucketConfigViewer storage.buckets.get,storage.buckets.getIamPolicy
 grant_project "serviceAccount:$PLAN_SA" roles/compute.viewer
 grant_project "serviceAccount:$PLAN_SA" "projects/$PROJECT_ID/roles/receiptBucketConfigViewer"
+ensure_role projectIamPolicyViewer resourcemanager.projects.getIamPolicy
+grant_project "serviceAccount:$PLAN_SA" "projects/$PROJECT_ID/roles/projectIamPolicyViewer"
 grant_state_bucket "serviceAccount:$PLAN_SA" roles/storage.objectViewer
 grant_service_account "$PLAN_SA" \
   "principalSet://iam.googleapis.com/$POOL_NAME/attribute.repository_id/$REPOSITORY_ID" \
@@ -156,6 +159,12 @@ grant_project "serviceAccount:$APPLY_SA" "projects/$PROJECT_ID/roles/receiptBuck
 bucket_resource="projects/_/buckets/$DOCUMENTS_BUCKET"
 grant_project "serviceAccount:$APPLY_SA" roles/storage.admin \
   "title=${ENVIRONMENT}-documents-bucket,expression=resource.name == \"$bucket_resource\" || resource.name.startsWith(\"$bucket_resource/objects/\")"
+ensure_role projectAuditConfigEditor \
+  resourcemanager.projects.getIamPolicy,resourcemanager.projects.setIamPolicy
+# setIamPolicy también asigna roles. La condición rechaza toda solicitud que cambie alguno.
+# ^:^ cambia el separador de gcloud, porque la expresión contiene una coma.
+grant_project "serviceAccount:$APPLY_SA" "projects/$PROJECT_ID/roles/projectAuditConfigEditor" \
+  "^:^title=${ENVIRONMENT}-audit-config-only:expression=api.getAttribute('iam.googleapis.com/modifiedGrantsByRole', []).hasOnly([])"
 grant_state_bucket "serviceAccount:$APPLY_SA" roles/storage.objectUser
 grant_service_account "$APPLY_SA" \
   "principalSet://iam.googleapis.com/$POOL_NAME/attribute.environment/$ENVIRONMENT" \
