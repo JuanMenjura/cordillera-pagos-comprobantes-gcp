@@ -134,14 +134,15 @@ que no duplica recursos.
 
 ## Costo estimado
 
-Precios de lista en `us-central1` con 730 horas. Se confirman en la calculadora de Google Cloud antes
-de publicarlos en el README.
+Precios de lista en `us-central1` con 730 horas. La VM, el disco, la regla de reenvío, el tráfico que procesa el
+balanceador y el almacenamiento del primer mes se confirmaron en la calculadora de Google Cloud el 2026-12-29: USD 76,69
+([P8](../../docs/resultados.md#p8-costo)). Las operaciones del bucket y la salida a internet son estimaciones de este plan.
 
 | Componente | USD al mes | Base |
 |---|---|---|
 | Regla de reenvío | 18,25 | USD 0,025 por hora |
 | VM `n2d-custom-2-4096` | 53 | USD 0,0288771 por vCPU-hora y 0,0038703 por GiB-hora, sin descuento por uso continuo |
-| Disco de 30 GB | 3 | Aproximado |
+| Disco de 30 GB | 3 | Confirmado en la calculadora |
 | Operaciones del bucket | 3 | Listados de la copia cada minuto (D5) |
 | Almacenamiento y tráfico, primer mes | Menos de 5 | 0,8 GB por día |
 | **Total** | **82** | Límite: 150 |

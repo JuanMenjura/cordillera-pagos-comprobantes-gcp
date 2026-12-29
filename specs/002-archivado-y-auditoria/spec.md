@@ -196,6 +196,12 @@ El recurso que cumple cada requisito se asigna en el plan.
   que la línea base deja en el software del proveedor.
 - **Rechazos de personas**: en una lectura rechazada de una persona, el registro puede no mostrar su identidad. FR-027 no
   se garantiza en ese caso.
+- **Rechazo al sobrescribir, sin registro**: en la prueba P12 del 2026-12-29, una cuenta sin permiso intentó sobrescribir
+  un comprobante. El intento se rechazó y el documento no cambió, pero no quedó registrado. Los intentos de leer y de
+  borrar de la misma cuenta sí quedaron. **FR-026 no se cumple en ese caso**, y tampoco SC-010. La documentación oficial
+  del proveedor no lo explica. Una alternativa es activar también los registros de uso del almacenamiento, que no
+  indican la identidad y cuya entrega no está garantizada. No se implementó. Cumplimiento debe decidir si acepta la
+  limitación. El detalle está en los [resultados](../../docs/resultados.md#intento-de-sobrescribir-sin-registro).
 - **Descargas recientes**: los documentos de los últimos 7 días se entregan desde el disco del servidor, y esas
   descargas no pasan por el almacenamiento.
 - **Cambio automático a los 90 días**: no se puede observar durante la entrega, porque ninguna copia tiene esa
