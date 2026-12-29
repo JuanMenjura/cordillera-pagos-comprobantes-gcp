@@ -12,6 +12,7 @@
 - Checkov bloquea cualquier hallazgo sin excepción justificada.
 - El job de apply usa el environment `dev`, que exige aprobación y solo admite `main`.
 - Si el estado cambió después del plan, Terraform rechaza el archivo guardado y se genera otro plan.
+- Si el plan de `deploy.yml` no tiene cambios, se omiten la aprobación y el apply.
 - Hay una ejecución por ambiente a la vez, y ninguna se cancela a mitad de un apply.
 - Los pull requests desde un fork no reciben identidad de Google Cloud, así que no generan plan.
 - `destroy.yml` falla si `documents_deletable` es `false`. Destruir exige antes un pull request que lo

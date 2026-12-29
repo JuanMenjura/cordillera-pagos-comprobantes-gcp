@@ -36,9 +36,9 @@ aplicación usa solo lo que trae la imagen.
 | I. Especificación primero | El plan parte de `spec.md`; ningún recurso agrega comportamiento | Cumple |
 | II. Trazabilidad | Tabla de requisitos, recursos y verificación en este plan | Cumple |
 | III. Sin secretos | Identidad federada en vez de llaves; la llave TLS no pasa por Terraform (D8) | Cumple |
-| IV. Privilegio mínimo | Identidades separadas para la VM, el plan y el apply; la VM no puede borrar copias | Cumple |
+| IV. Privilegio mínimo | Identidades separadas para la VM, el plan y el apply. La VM no puede borrar copias, y el apply solo administra el bucket de documentos (D11) | Cumple |
 | V. Versiones fijadas | Terraform, proveedor, imagen, herramientas y acciones con versión exacta | Cumple |
-| VI. Etiquetas de costo | Las cuatro etiquetas se definen una vez, en el proveedor | Cumple |
+| VI. Etiquetas de costo | Las cuatro etiquetas se definen en el proveedor; el bootstrap las pone en el bucket de estado y la plantilla en el disco de la VM | Cumple |
 | VII. Solo lo necesario | Sin Cloud NAT, sin CDN, sin monitoreo adicional | Cumple |
 | VIII. Comentarios mínimos | Los motivos están en `research.md` | Cumple |
 | IX. Idioma y estilo | Documentos y etiquetas en español; código en inglés | Cumple |
@@ -60,7 +60,7 @@ Revisión posterior al diseño: sin cambios. No hay excepciones que justificar.
 | FR-009 | N4 | Copia sin propagar borrados | P3 |
 | FR-010 | N2 | Acceso uniforme y prevención de acceso público | P3 |
 | FR-011, FR-012 | N5 | Grupo administrado con autohealing y verificación de `/health` | P4 |
-| FR-013 | N5 | Reemplazo RECREATE, sin instancia adicional | P4 |
+| FR-013 | N5 | Reemplazo RECREATE, sin instancia adicional | P4, P6 |
 | FR-014 | N3 | Lectura desde el bucket en el servidor web | P4 |
 | FR-015 | N6 | Protección de rama y environment con aprobación | P6 |
 | FR-016 | N6 | Plan guardado que se aplica sin recalcular | P6 |
@@ -72,11 +72,13 @@ Revisión posterior al diseño: sin cambios. No hay excepciones que justificar.
 ## Estructura del proyecto
 
 ```text
+.tflint.hcl
 bootstrap/
 ├── bootstrap.sh             # API, estado, identidades y certificado
 └── README.md
 environments/
 └── dev/
+    ├── .terraform.lock.hcl
     ├── backend.tf
     ├── main.tf              # Llama al módulo
     ├── variables.tf
@@ -143,7 +145,6 @@ unos USD 116, por debajo del límite. El ambiente de prueba cuesta cerca de USD 
 | La imagen de Debian 12 incluye Python 3 | Antes de construir la VM | Usar otra imagen pública de Google Cloud que lo incluya. Una imagen propia agregaría un paso de construcción a N7 |
 | El proyecto tiene cuota N2D en `us-central1` | Bootstrap | Usar `e2-custom-2-4096` |
 | La identidad de plan puede leer todos los recursos con roles de solo lectura | Primer pull request | Agregar el permiso de lectura faltante |
-| La identidad de apply administra todos los buckets del proyecto | Bootstrap | Limitar el rol al bucket de documentos con una condición |
 
 ## Fuera de alcance
 

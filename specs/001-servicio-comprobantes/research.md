@@ -64,9 +64,11 @@ sin contar el descuento por uso continuo. El tipo es una variable del módulo.
   solo creación y lectura de objetos, sobre el bucket de documentos.
 - **Archivos en escritura**: la copia excluye los archivos modificados en el último minuto. Un PDF
   copiado a medias no se podría corregir, porque la VM no puede reemplazar objetos.
-- **Alcance**: cada minuto se copian las carpetas de hoy y de ayer; cada hora, todas las que están en
-  disco. `rsync` lista el destino completo en cada ejecución. Con 5 años de documentos serían más de
-  7 millones de objetos por minuto, lo que excede el tiempo disponible y el presupuesto.
+- **Alcance**: cada minuto se copian las carpetas con archivos modificados en la última hora; cada hora,
+  todas las que están en disco. El criterio no es la fecha de la carpeta: un documento regenerado con
+  fecha anterior también debe copiarse en 5 minutos. No se copia el árbol completo cada minuto porque
+  `rsync` lista todo el destino en cada ejecución: con 5 años de documentos serían más de 7 millones de
+  objetos por minuto, lo que excede el tiempo disponible y el presupuesto.
 - **Mismo nombre, otro contenido**: se conserva el original. El archivo nuevo permanece en disco,
   sin copia confirmada.
 - **Alternativa**: subir cada archivo con la API desde Python. Evita los listados, pero agrega código
@@ -86,12 +88,36 @@ El módulo construye la referencia al certificado con su nombre y no lo lee. El 
 - El bootstrap crea la identidad de la VM. Así, la identidad de apply no necesita crear identidades ni
   asignar roles en el proyecto.
 
+### D11: permisos de Storage de la identidad de apply
+
+| Permiso | Alcance |
+|---|---|
+| Rol personalizado con solo `storage.buckets.create` | Proyecto |
+| Administración de Storage | Solo el bucket de documentos y sus objetos, con una condición por nombre |
+| Lectura y escritura de objetos | Solo el bucket de estado |
+
+- La creación va aparte porque el bucket aún no existe cuando se evalúa el permiso. No se supone que la
+  condición por nombre la cubra.
+- Cada objeto tiene su propio nombre de recurso, distinto del nombre del bucket
+  ([documentación](https://docs.cloud.google.com/iam/docs/conditions-resource-attributes)). Por eso la
+  condición acepta el nombre exacto del bucket o el prefijo de sus objetos:
+
+  ```text
+  resource.name == "projects/_/buckets/<bucket>" ||
+  resource.name.startsWith("projects/_/buckets/<bucket>/objects/")
+  ```
+
+- El nombre del bucket de documentos se define antes del bootstrap, porque la condición lo necesita.
+- La identidad de apply puede usar la identidad de la VM, y ninguna otra, para crear la VM.
+
 ### D13: plan guardado en un repositorio público
 
 Cualquier usuario de GitHub puede descargar los artefactos de un repositorio público
 ([documentación](https://docs.github.com/en/actions/how-tos/manage-workflow-runs/download-workflow-artifacts)).
 El plan no contiene secretos, pero sí nombres de recursos y permisos. El artefacto se conserva 1 día.
 En un repositorio de operación, privado, este riesgo no existe.
+
+Si el plan no tiene cambios, por ejemplo al integrar solo documentos, se omiten la aprobación y el apply.
 
 ### D15: retiro
 

@@ -27,7 +27,7 @@ Un documento nuevo que no logra copiarse sigue en disco, sin importar su edad.
 | Campo | Regla |
 |---|---|
 | Fecha de copia | La asigna el bucket |
-| Conservada hasta | Fecha de copia más 5 años |
+| Conservada hasta | Fecha de copia más 1827 días: 5 años con hasta dos bisiestos |
 | MD5 | Lo calcula el bucket; confirma la copia |
 | Versión | Un reemplazo crea otra versión y conserva la original |
 

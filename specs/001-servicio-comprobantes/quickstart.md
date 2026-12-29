@@ -28,10 +28,21 @@ BUCKET=$(terraform -chdir=environments/dev output -raw documents_bucket)
 
 1. Comprobar con `gcloud compute instances list` que la VM no tiene IP externa.
 2. Buscar puertos abiertos en `$IP` desde la red externa.
-3. Entrar con `gcloud compute ssh --tunnel-through-iap`, con una identidad autorizada y con otra que no
-   lo está.
+3. Entrar una vez con la identidad autorizada, con `gcloud compute ssh --tunnel-through-iap`, y comparar
+   `whoami` con el usuario de `gcloud compute os-login describe-profile`.
+4. Con aprobación del autor, crear con `gcloud` una cuenta de servicio temporal, fuera de Terraform:
+   - Recibe solo `roles/compute.viewer`, para que pueda ver la VM.
+   - El autor recibe `roles/iam.serviceAccountTokenCreator` solo sobre ella. No se crean llaves.
+5. Confirmar que la cuenta temporal ve la VM, con `gcloud compute instances describe` y
+   `--impersonate-service-account`.
+6. Abrir el túnel con la misma suplantación, con `gcloud compute start-iap-tunnel <VM> 22`, y registrar
+   el error. Se usa el túnel y no `ssh` para que OS Login no intervenga.
+7. Abrir el mismo túnel con la identidad autorizada.
+8. Quitar los permisos y eliminar la cuenta temporal.
 
-**Esperado**: solo responde el puerto 443 y solo entra la identidad autorizada.
+**Esperado**: solo responde el puerto 443. El paso 3 entra con el usuario de OS Login. El
+paso 5 funciona, el paso 6 falla con un error de IAP (4033) y el paso 7 abre el túnel. El 4033 también
+aparece si la VM no existe o está apagada; los pasos 5 y 7 descartan esas causas.
 
 ## P3. Conservación (FR-006 a FR-010)
 
@@ -45,17 +56,25 @@ BUCKET=$(terraform -chdir=environments/dev output -raw documents_bucket)
 **Esperado**: la copia tarda 5 minutos como máximo y se conserva 5 años. La VM recibe un rechazo. La
 versión original sigue disponible después de los pasos 4 y 5. El acceso anónimo falla.
 
-## P4. Reemplazo del servidor (FR-002, FR-011 a FR-014)
+## P4. Reemplazo del servidor (FR-002, FR-011 a FR-014, SC-003)
 
-1. Copiar al bucket un PDF en una carpeta de hace 3 meses, sin ponerlo en la VM.
-2. Anotar la IP y el nombre de la VM.
-3. Consultar `/health` cada segundo desde la red externa y registrar cada respuesta con su hora.
-4. Detener la aplicación en la VM y no intervenir.
-5. Repetir con un cambio de plantilla aplicado por el pipeline.
-6. Descargar el PDF del paso 1.
+Preparación, antes de cada caso:
 
-**Esperado**: el corte dura 5 minutos como máximo en ambos casos. La IP y el nombre no cambian, y nunca
-hay dos VM activas. El PDF se descarga con `X-Document-Source: bucket`.
+1. Crear un PDF en la VM y esperar a que aparezca en el bucket.
+2. Copiar al bucket otro PDF, en una carpeta de hace 3 meses, sin ponerlo en la VM.
+3. Anotar la IP y el nombre de la VM.
+4. Consultar `/health` cada segundo desde la red externa y registrar cada respuesta con su hora.
+
+| Caso | Acción |
+|---|---|
+| A. Aplicación detenida | Detener la aplicación en la VM y no intervenir |
+| B. VM eliminada | Eliminar la VM con `gcloud compute instances delete` y no intervenir |
+
+Después de cada caso, comparar la IP y el nombre, y descargar los dos PDF.
+
+**Esperado**, en cada caso por separado: el corte dura 5 minutos como máximo, la IP y el nombre no cambian
+y nunca hay dos VM activas. Los dos PDF se descargan con `X-Document-Source: bucket`, incluido el que
+copió la VM anterior.
 
 ## P5. Retiro del disco (FR-020, SC-009)
 
@@ -68,21 +87,23 @@ hay dos VM activas. El PDF se descarga con `X-Document-Source: bucket`.
 **Esperado**: se retira solo el que tiene copia confirmada, y se descarga desde el bucket. El otro sigue
 en disco.
 
-## P6. Cambio revisado (FR-015 a FR-017)
+## P6. Cambio revisado (FR-013, FR-015 a FR-017)
 
-1. Abrir un pull request con un cambio menor y revisar el comentario del plan.
+1. Abrir un pull request con un cambio menor en la plantilla de la VM y revisar el comentario del plan.
 2. Integrarlo y dejar el apply sin aprobar.
 3. Aprobarlo y comparar el resultado con el plan guardado.
 4. Localizar autor, aprobador, fecha y contenido.
+5. Comprobar que la VM se reemplazó con el mismo nombre y sin una segunda VM activa.
+6. Integrar un cambio que solo toque documentos.
 
 **Esperado**: nada se aplica antes de la aprobación, el resultado coincide con el plan y los cuatro datos
-están disponibles.
+están disponibles. El cambio de documentos no pide aprobación ni ejecuta el apply.
 
 ## P7. Reconstrucción (FR-018)
 
 Sin ambiente desplegado, seguir solo la documentación del repositorio. Sumar lo que tarda el bootstrap y
 lo que pasa entre la integración en `main` y la primera respuesta de `/health`. El primer despliegue sirve
-como medición si no necesitó correcciones.
+como medición si no necesitó correcciones. Registrar el total y, por aparte, la espera de la aprobación.
 
 **Esperado**: menos de 1 hora.
 

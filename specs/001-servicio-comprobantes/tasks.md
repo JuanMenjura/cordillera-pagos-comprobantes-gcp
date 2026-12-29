@@ -18,10 +18,10 @@ cuál sirve cada tarea, porque la red, el bucket y la VM sirven a varias.
 **Objetivo**: estado remoto, identidades y certificado listos.
 
 - [ ] T001 Crear `bootstrap/bootstrap.sh` con sus parámetros, que muestre la cuenta y el proyecto activos, pida confirmación y habilite las API. Debe poder repetirse sin duplicar recursos (FR-018)
-- [ ] T002 Agregar a `bootstrap/bootstrap.sh` el bucket de estado: privado, versionado y con acceso uniforme, según D9 (FR-017, FR-018)
+- [ ] T002 Agregar a `bootstrap/bootstrap.sh` el bucket de estado: privado, versionado, con acceso uniforme y con las cuatro etiquetas de costo, según D9 (FR-017, FR-018)
 - [ ] T003 [US5] Agregar a `bootstrap/bootstrap.sh` la federación de identidad, limitada al identificador numérico del repositorio, según D10 (FR-015)
-- [ ] T004 [US5] Agregar a `bootstrap/bootstrap.sh` las identidades de plan y de apply con sus roles, según D11 (FR-015)
-- [ ] T005 [US4] Agregar a `bootstrap/bootstrap.sh` la identidad de la VM, sin roles en el proyecto, y los accesos del administrador por IAP y OS Login (FR-005)
+- [ ] T004 [US5] Agregar a `bootstrap/bootstrap.sh` las identidades de plan y de apply con sus roles. Para Storage, el apply recibe solo los tres permisos de D11: crear buckets, administrar el de documentos y usar los objetos del de estado (FR-015)
+- [ ] T005 [US4] Agregar a `bootstrap/bootstrap.sh` la identidad de la VM, sin roles en el proyecto, el permiso de la identidad de apply para usarla y los accesos del administrador por IAP y OS Login (FR-005)
 - [ ] T006 [US1] Agregar a `bootstrap/bootstrap.sh` el certificado autofirmado: crear la llave en una carpeta temporal, cargarlo y borrar la llave, según D8 (FR-003)
 - [ ] T007 Agregar a `bootstrap/bootstrap.sh` la consulta de cuota N2D en la región, con aviso si no alcanza (FR-018)
 - [ ] T008 Escribir `bootstrap/README.md`: requisitos, ejecución, protección de `main`, environment `dev`, variables del repositorio y retiro del bootstrap (FR-015, FR-018)
@@ -35,7 +35,7 @@ cuál sirve cada tarea, porque la red, el bucket y la VM sirven a varias.
 
 - [ ] T010 Crear `environments/dev/versions.tf` con las versiones exactas de Terraform y del proveedor (FR-018)
 - [ ] T011 [P] Crear `environments/dev/backend.tf` con el bucket de estado (FR-017, FR-018)
-- [ ] T012 [P] Crear `environments/dev/variables.tf` y `environments/dev/terraform.tfvars` con los valores del [contrato del módulo](./contracts/module.md) (FR-018)
+- [ ] T012 [P] Crear `environments/dev/variables.tf` y `environments/dev/terraform.tfvars` con el proyecto, la ubicación y el ambiente, según el [contrato del módulo](./contracts/module.md). Las demás entradas se agregan en la tarea que las usa (FR-018)
 - [ ] T013 Crear `environments/dev/main.tf` con el proveedor, las cuatro etiquetas de costo y la llamada al módulo (FR-018, FR-019)
 - [ ] T014 Crear `modules/receipt_service/variables.tf` con las entradas de proyecto, ubicación y ambiente (FR-018)
 - [ ] T015 [US4] Crear la red y la subred con Private Google Access en `modules/receipt_service/network.tf`, según D6 (FR-004)
@@ -49,12 +49,12 @@ cuál sirve cada tarea, porque la red, el bucket y la VM sirven a varias.
 
 **Objetivo**: cada bloque siguiente recibe su plan en la nube, según el [contrato del pipeline](./contracts/pipeline.md).
 
-- [ ] T019 [P] [US5] Crear `.tflint.hcl` con las reglas de Google en versión fija (FR-015)
-- [ ] T020 [P] [US5] Ejecutar Checkov sobre `modules/receipt_service/` y corregir los hallazgos de la red, o justificar cada excepción junto al recurso (FR-015)
-- [ ] T021 [US5] Crear `.github/workflows/pull-request.yml` con formato, validación, TFLint y Checkov, y las acciones fijadas por SHA (FR-015)
+- [ ] T019 [P] [US5] Crear `.tflint.hcl` para TFLint 0.66.0 con las reglas de Google 0.41.0 (FR-015)
+- [ ] T020 [P] [US5] Ejecutar Checkov 3.4.20 sobre `modules/receipt_service/` y corregir los hallazgos de la red, o justificar cada excepción junto al recurso (FR-015)
+- [ ] T021 [US5] Crear `.github/workflows/pull-request.yml` con formato, validación, TFLint 0.66.0 y Checkov 3.4.20, Terraform 1.17.3 y las acciones fijadas por SHA (FR-015)
 - [ ] T022 [US5] Agregar a `.github/workflows/pull-request.yml` el plan con la identidad de lectura, publicado como comentario (`data-model.md`, `Cambio de infraestructura.Efecto previsto`) (FR-015)
-- [ ] T023 [US5] Crear `.github/workflows/deploy.yml` con el plan guardado como artefacto de 1 día y una ejecución por ambiente a la vez (FR-016)
-- [ ] T024 [US5] Agregar a `.github/workflows/deploy.yml` el apply del plan guardado, en el environment `dev` y con la identidad de apply (`data-model.md`, `Cambio de infraestructura.Aprobador y fecha` y `Cambio de infraestructura.Resultado`) (FR-015, FR-016, FR-017)
+- [ ] T023 [US5] Crear `.github/workflows/deploy.yml` con el plan guardado como artefacto de 1 día y una ejecución por ambiente a la vez. Debe indicar si el plan tiene cambios (FR-016)
+- [ ] T024 [US5] Agregar a `.github/workflows/deploy.yml` el apply del plan guardado, en el environment `dev` y con la identidad de apply. Si el plan no tiene cambios, se omiten la aprobación y el apply (`data-model.md`, `Cambio de infraestructura.Aprobador y fecha` y `Cambio de infraestructura.Resultado`) (FR-015, FR-016, FR-017)
 - [ ] T025 [US5] Aplicar la protección de `main` y el environment `dev`, y crear las variables del repositorio, según `bootstrap/README.md`. Aprobación (`data-model.md`, `Cambio de infraestructura.Autor y contenido`) (FR-015, FR-017)
 - [ ] T026 [US5] Publicar la rama, abrir el pull request en borrador hacia `main` y revisar el plan de la red que publica `.github/workflows/pull-request.yml`. Aprobación (FR-015)
 
@@ -64,13 +64,13 @@ cuál sirve cada tarea, porque la red, el bucket y la VM sirven a varias.
 
 **Objetivo**: copias conservadas 5 años y protegidas contra borrado.
 
-- [ ] T027 [US2] Crear el bucket en `modules/receipt_service/storage.tf`: acceso uniforme, prevención de acceso público y versionado para conservar cada versión (`data-model.md`, `Copia conservada.Versión`) (FR-008, FR-010)
-- [ ] T028 [US2] Agregar a `modules/receipt_service/storage.tf` la retención sin bloquear, con `retention_days` (`data-model.md`, `Copia conservada.Conservada hasta`) (FR-007, FR-008)
-- [ ] T029 [US6] Agregar la variable `documents_deletable` a `modules/receipt_service/variables.tf` y usarla en `modules/receipt_service/storage.tf` para retirar la retención y permitir el borrado, según D4 (FR-018)
-- [ ] T030 [US2] Dar a la identidad de la VM solo creación y lectura de objetos en `modules/receipt_service/storage.tf` (FR-008)
+- [ ] T027 [US2] Crear el bucket en `modules/receipt_service/storage.tf`: acceso uniforme, prevención de acceso público y versionado para conservar cada versión (`data-model.md`, `Copia conservada.Versión`). Declarar `documents_bucket_name` en `modules/receipt_service/variables.tf` y conectarla desde `environments/dev/` (FR-008, FR-010)
+- [ ] T028 [US2] Agregar a `modules/receipt_service/storage.tf` la retención sin bloquear, con `retention_days` (`data-model.md`, `Copia conservada.Conservada hasta`). Declarar la variable en `modules/receipt_service/variables.tf` y conectarla desde `environments/dev/` (FR-007, FR-008)
+- [ ] T029 [US6] Agregar la variable `documents_deletable` a `modules/receipt_service/variables.tf` y usarla en `modules/receipt_service/storage.tf` para retirar la retención y permitir el borrado, según D4. Conectarla desde `environments/dev/` (FR-018)
+- [ ] T030 [US2] Dar a la identidad de la VM solo creación y lectura de objetos en `modules/receipt_service/storage.tf`. Declarar `vm_service_account_email` en `modules/receipt_service/variables.tf` y conectarla desde `environments/dev/` (FR-008)
 - [ ] T031 [US2] Crear `modules/receipt_service/outputs.tf` y `environments/dev/outputs.tf` con `documents_bucket` (FR-007)
 - [ ] T032 [US6] Crear `.github/workflows/destroy.yml`, manual, con plan de destrucción guardado y aprobación. Debe fallar si `documents_deletable` es `false` (FR-016, FR-018)
-- [ ] T033 [US5] Publicar la rama y revisar en el pull request el plan de `.github/workflows/pull-request.yml`: retención de 1826 días y ningún permiso de borrado para la VM. Aprobación (FR-015)
+- [ ] T033 [US5] Publicar la rama y revisar en el pull request el plan de `.github/workflows/pull-request.yml`: retención de 1827 días y ningún permiso de borrado para la VM. Aprobación (FR-015)
 
 **Verificación**: las verificaciones siguen en verde, con cada excepción de Checkov justificada.
 
@@ -78,16 +78,16 @@ cuál sirve cada tarea, porque la red, el bucket y la VM sirven a varias.
 
 **Objetivo**: servidor reemplazable que copia, retira y entrega documentos.
 
-- [ ] T034 [US3] Elegir la imagen exacta de Debian 12, comprobar que incluye Python 3 y fijarla en `environments/dev/terraform.tfvars` (FR-011)
+- [ ] T034 [US3] Elegir la imagen exacta de Debian 12 y fijarla en `environments/dev/terraform.tfvars`. Comprobar Python 3 con una VM temporal sin IP pública ni identidad, cuyo script de arranque imprime la versión en la consola serie. Borrarla al terminar, junto con su red si hubo que crearla. Aprobación (FR-011)
 - [ ] T035 [P] [US1] Crear `modules/receipt_service/files/server.py` con `/health` y la entrega desde el disco, según el [contrato HTTP](./contracts/http.md). Validar la ruta con `data-model.md`: `Documento.Tipo`, `Documento.Fecha` y `Documento.Nombre` (FR-001)
 - [ ] T036 [US3] Agregar a `modules/receipt_service/files/server.py` la lectura desde el bucket cuando el documento no está en disco, según D15 (FR-014)
-- [ ] T037 [P] [US2] Crear `modules/receipt_service/files/sync_documents.sh`: cada minuto, carpetas de hoy y de ayer; cada hora, todas. Omitir lo modificado en el último minuto y no reemplazar objetos, según D5 (`data-model.md`, `Documento.Contenido` y `Copia conservada.Fecha de copia`) (FR-006, FR-009)
+- [ ] T037 [P] [US2] Crear `modules/receipt_service/files/sync_documents.sh`: cada minuto, carpetas con archivos modificados en la última hora; cada hora, todas las del disco. Omitir lo modificado en el último minuto y no reemplazar objetos, según D5 (`data-model.md`, `Documento.Contenido` y `Copia conservada.Fecha de copia`) (FR-006, FR-009)
 - [ ] T038 [P] [US2] Crear `modules/receipt_service/files/prune_documents.py`: retirar lo que supera `local_retention_days` solo si la copia coincide (`data-model.md`, `Copia conservada.MD5`), según D15 (FR-020)
 - [ ] T039 [US3] Crear `modules/receipt_service/files/startup.sh`, que instala la aplicación y los temporizadores de systemd sin descargar paquetes (FR-006, FR-011, FR-020)
-- [ ] T040 [US3] Crear la plantilla de la VM en `modules/receipt_service/compute.tf`: tipo de máquina, imagen, disco, identidad, sin IP externa y con OS Login (FR-004, FR-005)
+- [ ] T040 [US3] Crear la plantilla de la VM en `modules/receipt_service/compute.tf`: tipo de máquina, imagen, disco, identidad, sin IP externa y con OS Login. Comprobar que las etiquetas de costo llegan a la VM y a su disco (FR-004, FR-005)
 - [ ] T041 [US3] Agregar a `modules/receipt_service/compute.tf` la verificación de estado sobre `/health` para el autohealing (FR-011, FR-012)
 - [ ] T042 [US3] Agregar a `modules/receipt_service/compute.tf` el grupo administrado de tamaño 1, con RECREATE, sin instancia adicional y con autohealing, según D2 y D3 (FR-011, FR-012, FR-013)
-- [ ] T043 [US3] Agregar `instance_group` a `modules/receipt_service/outputs.tf` y a `environments/dev/outputs.tf`, y las entradas de la VM a `modules/receipt_service/variables.tf` (FR-011)
+- [ ] T043 [US3] Agregar `instance_group` a `modules/receipt_service/outputs.tf` y a `environments/dev/outputs.tf`, y las entradas de la VM a `modules/receipt_service/variables.tf`, y conectarlas desde `environments/dev/` (FR-011)
 - [ ] T044 [US1] Probar `modules/receipt_service/files/server.py` en local contra cada respuesta del [contrato HTTP](./contracts/http.md) que no depende del bucket (FR-001)
 - [ ] T045 [US5] Publicar la rama y revisar en el pull request el plan de `.github/workflows/pull-request.yml`: una sola VM, sin IP externa. Aprobación (FR-015)
 
@@ -101,7 +101,7 @@ cuál sirve cada tarea, porque la red, el bucket y la VM sirven a varias.
 - [ ] T047 [US1] Agregar a `modules/receipt_service/load_balancer.tf` el servicio de backend hacia el grupo administrado, con su verificación de estado (FR-001)
 - [ ] T048 [US1] Agregar a `modules/receipt_service/load_balancer.tf` el proxy HTTPS con el certificado referenciado por nombre (FR-003)
 - [ ] T049 [US1] Agregar a `modules/receipt_service/load_balancer.tf` la regla de reenvío, solo en el puerto 443 (FR-001, FR-003)
-- [ ] T050 [US1] Agregar `service_ip` a `modules/receipt_service/outputs.tf` y a `environments/dev/outputs.tf`, y `certificate_name` a `modules/receipt_service/variables.tf` (FR-002)
+- [ ] T050 [US1] Agregar `service_ip` a `modules/receipt_service/outputs.tf` y a `environments/dev/outputs.tf`, y `certificate_name` a `modules/receipt_service/variables.tf`, y conectarla desde `environments/dev/` (FR-002)
 - [ ] T051 [US5] Publicar la rama y revisar en el pull request el plan de `.github/workflows/pull-request.yml`: plan completo, con el puerto 443 como único publicado. Aprobación (FR-015)
 
 **Verificación**: las verificaciones siguen en verde.
@@ -122,12 +122,12 @@ cuál sirve cada tarea, porque la red, el bucket y la VM sirven a varias.
 
 - [ ] T055 Crear una rama nueva desde `main` y `docs/resultados.md` con prueba, requisito, fecha, resultado y evidencia (FR-017)
 - [ ] T056 [US1] Ejecutar P1 y anotar el resultado en `docs/resultados.md` (FR-001, FR-003)
-- [ ] T057 [US4] Ejecutar P2 y anotar el resultado en `docs/resultados.md` (FR-004, FR-005)
+- [ ] T057 [US4] Ejecutar P2, con la cuenta de servicio temporal, anotar el resultado y el error de IAP en `docs/resultados.md`, y eliminar la cuenta y sus permisos. Aprobación (FR-004, FR-005)
 - [ ] T058 [US2] Ejecutar P3 y anotar el resultado en `docs/resultados.md` (FR-006, FR-007, FR-008, FR-009, FR-010)
-- [ ] T059 [US3] Ejecutar P4 con un pull request propio para el cambio de plantilla en `modules/receipt_service/compute.tf`, medir el corte y anotar el resultado en `docs/resultados.md`. Aprobación (FR-002, FR-011, FR-012, FR-013, FR-014)
+- [ ] T059 [US3] Ejecutar P4 en sus dos casos, aplicación detenida y VM eliminada, medir el corte de cada uno y anotar el resultado en `docs/resultados.md`. Aprobación (FR-002, FR-011, FR-012, FR-013, FR-014)
 - [ ] T060 [US2] Ejecutar P5 y anotar el resultado en `docs/resultados.md` (FR-020)
-- [ ] T061 [US5] Ejecutar P6 con el pull request de P4 y anotar el resultado en `docs/resultados.md` (FR-015, FR-016, FR-017)
-- [ ] T062 [US6] Calcular P7 con el tiempo de T009 y el del primer despliegue (T053), y anotar el resultado en `docs/resultados.md`. Si hubo correcciones (T054), indicar que la medición no es limpia (FR-018)
+- [ ] T061 [US5] Ejecutar P6 con un pull request propio para un cambio de plantilla en `modules/receipt_service/compute.tf` y anotar el resultado en `docs/resultados.md`. Aprobación (FR-013, FR-015, FR-016, FR-017)
+- [ ] T062 [US6] Calcular P7 con el tiempo de T009 y el del primer despliegue (T053), y anotar el total y la espera de aprobación en `docs/resultados.md`. Si hubo correcciones (T054), indicar que la medición no es limpia (FR-018)
 - [ ] T063 [US6] Confirmar los precios en la calculadora de Google Cloud, según P8, y actualizar `specs/001-servicio-comprobantes/plan.md` (FR-019)
 - [ ] T064 Completar `README.md`: propósito, arquitectura, despliegue, segundo ambiente, resultados, costo, limitaciones y destrucción (FR-018, FR-019)
 - [ ] T065 [US5] Abrir e integrar el pull request con `docs/resultados.md`, `README.md` y el costo confirmado. Aprobación (FR-015, FR-017)
@@ -151,7 +151,7 @@ cuál sirve cada tarea, porque la red, el bucket y la VM sirven a varias.
 - T032 depende de T029, porque revisa `documents_deletable`.
 - T036 depende de T035. T039 depende de T035, T037 y T038. T042 depende de T040 y T041.
 - T047 depende de T042. T053 depende de T024 y de las fases 1 a 6.
-- T061 depende de T059, porque usa su pull request.
+- T030 depende de T005, porque usa la identidad de la VM.
 - T065 depende de T056 a T064.
 - T066 y T067 dependen de T065 y del pedido del autor.
 
