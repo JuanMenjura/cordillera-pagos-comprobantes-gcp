@@ -13,3 +13,4 @@ Herramientas: Claude y Claude Code, con GitHub Spec Kit. Se usaron para redactar
 | Tareas | Tareas pequeñas con su requisito; pipeline después de la red, para validar cada bloque en la nube | Orden de las fases y destrucción al final | - |
 | Análisis | Corregir los 13 hallazgos antes de escribir código y probar el acceso no autorizado con una cuenta de servicio temporal | Permisos de la identidad de apply, retención de 1827 días, criterio de copia, prueba de pérdida de la VM, excepciones a FR-015 y permisos de la identidad de plan | - |
 | Bootstrap | Script repetible que muestra la cuenta y el proyecto antes de confirmar; escribirlo sin ejecutarlo. Un proyecto por ambiente, centro de costo `pagos`, aprobación en el environment y certificado de 365 días | Eliminar la red default | Reintento en la consulta de cuota |
+| Red | Escribir la regla del balanceador | - | Regla de firewall del puerto 8080 |
