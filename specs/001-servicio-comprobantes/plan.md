@@ -62,7 +62,7 @@ se hacen fuera de él, desde el equipo del autor:
 | Requisito | Origen | Recurso | Prueba |
 |---|---|---|---|
 | FR-001, FR-002 | N1 | IP estática global y regla de reenvío | P1, P4 |
-| FR-003 | N1 | Proxy HTTPS y certificado; solo se publica el puerto 443 | P1 |
+| FR-003 | N1 | Proxy HTTPS, certificado y política TLS 1.2; solo se publica el puerto 443 | P1 |
 | FR-004 | N2 | VM sin IP externa; reglas de firewall para el balanceador e IAP | P2 |
 | FR-005 | N2 | Identity-Aware Proxy y OS Login | P2 |
 | FR-006 | N3 | Temporizador de copia en la VM | P3 |
@@ -106,6 +106,7 @@ modules/
     ├── outputs.tf
     ├── versions.tf
     └── files/               # Servidor web, copia, retiro y arranque
+tests/                       # Pruebas locales de files/, con gcloud y bucket simulados
 .github/workflows/
 ├── pull-request.yml
 ├── deploy.yml
@@ -154,7 +155,7 @@ unos USD 116, por debajo del límite. El ambiente de prueba cuesta cerca de USD 
 |---|---|---|
 | El autohealing conserva el nombre de la VM. La documentación lo confirma para RECREATE, no de forma expresa para autohealing | P4 | Fijar el nombre con una configuración por instancia |
 | El reemplazo tarda menos de 5 minutos | P4 | Ajustar la verificación de estado y el arranque |
-| La imagen de Debian 12 incluye Python 3 | Antes de construir la VM | Usar otra imagen pública de Google Cloud que lo incluya. Una imagen propia agregaría un paso de construcción a N7 |
+| La imagen de Debian 12 incluye Python 3 | Comprobado en T034: `debian-12-bookworm-v20261222` trae Python 3.11.2 y Google Cloud SDK 596.0.1 | Usar otra imagen pública de Google Cloud que lo incluya. Una imagen propia agregaría un paso de construcción a N7 |
 | El proyecto tiene cuota N2D en `us-central1` | Bootstrap | Usar `e2-custom-2-4096` |
 | La identidad de plan puede leer todos los recursos con roles de solo lectura | Primer pull request | Agregar el permiso de lectura faltante |
 

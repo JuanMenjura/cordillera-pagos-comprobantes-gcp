@@ -16,13 +16,27 @@ BUCKET=$(terraform -chdir=environments/dev output -raw documents_bucket)
 
 `curl` usa `-k` porque el certificado es autofirmado.
 
+En la VM, los documentos están en `/var/lib/receipts/documents`. Los archivos de prueba se crean con
+`sudo -u receipts`, para que el servicio pueda leerlos y retirarlos. Servicios de systemd:
+`receipts-server`, `receipts-sync@recent`, `receipts-sync@all` y `receipts-prune`.
+
 ## P1. Descarga por HTTPS (FR-001, FR-003)
 
 1. Crear un PDF de prueba en la VM, en la carpeta de hoy.
 2. Descargarlo con `curl -k https://$IP/<ruta>` y comparar su SHA-256 con el original.
 3. Ejecutar `curl http://$IP/`.
+4. Pedir `/health` con TLS 1.1 y luego con TLS 1.2, desde el mismo equipo:
 
-**Esperado**: los SHA-256 coinciden y la conexión sin cifrar falla.
+   ```bash
+   curl -kv --tlsv1.1 --tls-max 1.1 https://$IP/health
+   curl -kv --tlsv1.2 --tls-max 1.2 https://$IP/health
+   ```
+
+**Esperado**: los SHA-256 coinciden y la conexión sin cifrar falla. Con TLS 1.1, el servidor rechaza la
+conexión con una alerta, como `alert protocol version`; con TLS 1.2 responde `200`.
+
+Un error como `no protocols available` no sirve como evidencia: indica que el cliente bloqueó TLS 1.1 antes
+de enviar la solicitud, como hace OpenSSL 3. El `curl` incluido en macOS sí la envía.
 
 ## P2. Sin acceso directo (FR-004, FR-005)
 

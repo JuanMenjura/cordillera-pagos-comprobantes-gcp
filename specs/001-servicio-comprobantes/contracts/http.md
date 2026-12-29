@@ -14,6 +14,7 @@ Los comercios usan `https://<IP>/`. El balanceador entrega la solicitud a la VM 
 | Otro método | `405` |
 
 - El puerto 80 no está publicado.
+- La versión mínima es TLS 1.2.
 - El encabezado `X-Document-Source` indica `disk` o `bucket`. Las pruebas lo usan para comprobar el
   origen.
 - No hay autorización por comercio. El servidor de prueba solo maneja archivos de prueba.

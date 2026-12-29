@@ -78,17 +78,17 @@ cuál sirve cada tarea, porque la red, el bucket y la VM sirven a varias.
 
 **Objetivo**: servidor reemplazable que copia, retira y entrega documentos.
 
-- [ ] T034 [US3] Elegir la imagen exacta de Debian 12 y fijarla en `boot_image`, declarada en `environments/dev/variables.tf` y `environments/dev/terraform.tfvars`. Comprobar Python 3 con una VM temporal con las cuatro etiquetas de costo, también en su disco, sin IP pública ni identidad, cuyo script de arranque imprime la versión en la consola serie. Borrarla al terminar, junto con su red si hubo que crearla. Al terminar, borrar la red `default` del proyecto y sus reglas de firewall, porque permite SSH y ninguna necesidad la pide. Aprobación (FR-004, FR-011)
-- [ ] T035 [P] [US1] Crear `modules/receipt_service/files/server.py` con `/health` y la entrega desde el disco, según el [contrato HTTP](./contracts/http.md). Validar la ruta con `data-model.md`: `Documento.Tipo`, `Documento.Fecha` y `Documento.Nombre` (FR-001)
-- [ ] T036 [US3] Agregar a `modules/receipt_service/files/server.py` la lectura desde el bucket cuando el documento no está en disco, según D15 (FR-014)
-- [ ] T037 [P] [US2] Crear `modules/receipt_service/files/sync_documents.sh`: cada minuto, carpetas con archivos modificados en la última hora; cada hora, todas las del disco. Omitir lo modificado en el último minuto y no reemplazar objetos, según D5 (`data-model.md`, `Documento.Contenido` y `Copia conservada.Fecha de copia`) (FR-006, FR-009)
-- [ ] T038 [P] [US2] Crear `modules/receipt_service/files/prune_documents.py`: retirar lo que supera `local_retention_days` solo si la copia coincide (`data-model.md`, `Copia conservada.MD5`), según D15 (FR-020)
+- [X] T034 [US3] Elegir la imagen exacta de Debian 12 y fijarla en `boot_image`, declarada en `environments/dev/variables.tf` y `environments/dev/terraform.tfvars`. Comprobar Python 3 con una VM temporal con las cuatro etiquetas de costo, también en su disco, sin IP pública ni identidad, cuyo script de arranque imprime la versión en la consola serie. Borrarla al terminar, junto con su red si hubo que crearla. Al terminar, borrar la red `default` del proyecto y sus reglas de firewall, porque permite SSH y ninguna necesidad la pide. Aprobación (FR-004, FR-011)
+- [X] T035 [P] [US1] Crear `modules/receipt_service/files/server.py` con `/health` y la entrega desde el disco, según el [contrato HTTP](./contracts/http.md). Validar la ruta con `data-model.md`: `Documento.Tipo`, `Documento.Fecha` y `Documento.Nombre` (FR-001)
+- [X] T036 [US3] Agregar a `modules/receipt_service/files/server.py` la lectura desde el bucket cuando el documento no está en disco, según D15 (FR-014)
+- [X] T037 [P] [US2] Crear `modules/receipt_service/files/sync_documents.sh`: cada minuto, carpetas con archivos modificados en la última hora; cada hora, todas las del disco. Omitir lo modificado en el último minuto y no reemplazar objetos, según D5 (`data-model.md`, `Documento.Contenido` y `Copia conservada.Fecha de copia`) (FR-006, FR-009)
+- [X] T038 [P] [US2] Crear `modules/receipt_service/files/prune_documents.py`: retirar lo que supera `local_retention_days` solo si la copia coincide (`data-model.md`, `Copia conservada.MD5`), según D15 (FR-020)
 - [ ] T039 [US3] Crear `modules/receipt_service/files/startup.sh`, que instala la aplicación y los temporizadores de systemd sin descargar paquetes (FR-006, FR-011, FR-020)
 - [ ] T040 [US3] Crear la plantilla de la VM en `modules/receipt_service/compute.tf`: tipo de máquina, imagen, disco, identidad, sin IP externa y con OS Login. Comprobar que las etiquetas de costo llegan a la VM y a su disco (FR-004, FR-005)
-- [ ] T041 [US3] Agregar a `modules/receipt_service/compute.tf` la verificación de estado sobre `/health` para el autohealing (FR-011, FR-012)
-- [ ] T042 [US3] Agregar a `modules/receipt_service/compute.tf` el grupo administrado de tamaño 1, con RECREATE, sin instancia adicional y con autohealing, según D2 y D3 (FR-011, FR-012, FR-013)
-- [ ] T043 [US3] Agregar `instance_group` a `modules/receipt_service/outputs.tf` y a `environments/dev/outputs.tf`, y las entradas de la VM a `modules/receipt_service/variables.tf`, y conectarlas desde `environments/dev/` (FR-011)
-- [ ] T044 [US1] Probar `modules/receipt_service/files/server.py` en local contra cada respuesta del [contrato HTTP](./contracts/http.md) que no depende del bucket (FR-001)
+- [X] T041 [US3] Agregar a `modules/receipt_service/compute.tf` la verificación de estado sobre `/health` para el autohealing (FR-011, FR-012)
+- [X] T042 [US3] Agregar a `modules/receipt_service/compute.tf` el grupo administrado de tamaño 1, con RECREATE, sin instancia adicional y con autohealing, según D2 y D3 (FR-011, FR-012, FR-013)
+- [X] T043 [US3] Agregar `instance_group` a `modules/receipt_service/outputs.tf` y a `environments/dev/outputs.tf`, y las entradas de la VM a `modules/receipt_service/variables.tf`, y conectarlas desde `environments/dev/` (FR-011)
+- [X] T044 [US1] Probar `modules/receipt_service/files/server.py` en local contra cada respuesta del [contrato HTTP](./contracts/http.md) que no depende del bucket (FR-001)
 - [ ] T045 [US5] Publicar la rama y revisar en el pull request el plan de `.github/workflows/pull-request.yml`: una sola VM, sin IP externa. Aprobación (FR-015)
 
 **Verificación**: las rutas inválidas responden `404` en local y las verificaciones siguen en verde.
@@ -97,12 +97,12 @@ cuál sirve cada tarea, porque la red, el bucket y la VM sirven a varias.
 
 **Objetivo**: una dirección HTTPS que no cambia.
 
-- [ ] T046 [US1] Crear la IP estática global en `modules/receipt_service/load_balancer.tf` (FR-001, FR-002)
-- [ ] T047 [US1] Agregar a `modules/receipt_service/load_balancer.tf` el servicio de backend hacia el grupo administrado, con su verificación de estado (FR-001)
-- [ ] T048 [US1] Agregar a `modules/receipt_service/load_balancer.tf` el proxy HTTPS con el certificado referenciado por nombre (FR-003)
-- [ ] T049 [US1] Agregar a `modules/receipt_service/load_balancer.tf` la regla de reenvío, solo en el puerto 443 (FR-001, FR-003)
-- [ ] T050 [US1] Agregar `service_ip` a `modules/receipt_service/outputs.tf` y a `environments/dev/outputs.tf`, y `certificate_name` a `modules/receipt_service/variables.tf`, y conectarla desde `environments/dev/` (FR-002)
-- [ ] T051 [US5] Publicar la rama y revisar en el pull request el plan de `.github/workflows/pull-request.yml`: plan completo, con el puerto 443 como único publicado. Aprobación (FR-015)
+- [X] T046 [US1] Crear la IP estática global en `modules/receipt_service/load_balancer.tf` (FR-001, FR-002)
+- [X] T047 [US1] Agregar a `modules/receipt_service/load_balancer.tf` el servicio de backend hacia el grupo administrado, con su verificación de estado (FR-001)
+- [X] T048 [US1] Agregar a `modules/receipt_service/load_balancer.tf` el proxy HTTPS con el certificado referenciado por nombre y una política que exige TLS 1.2 o superior (FR-003)
+- [X] T049 [US1] Agregar a `modules/receipt_service/load_balancer.tf` la regla de reenvío, solo en el puerto 443 (FR-001, FR-003)
+- [X] T050 [US1] Agregar `service_ip` a `modules/receipt_service/outputs.tf` y a `environments/dev/outputs.tf`, y `certificate_name` a `modules/receipt_service/variables.tf`, y conectarla desde `environments/dev/` (FR-002)
+- [ ] T051 [US5] Publicar la rama y revisar en el pull request el plan de `.github/workflows/pull-request.yml`: plan completo, con el puerto 443 como único publicado y TLS 1.2 como mínimo. Aprobación (FR-015)
 
 **Verificación**: las verificaciones siguen en verde.
 

@@ -53,6 +53,8 @@ Un comercio entra al portal por una única dirección HTTPS y descarga sus docum
    **entonces** se descarga completo e idéntico al original.
 2. **Dado** el servicio en operación, **cuando** se intenta usar una conexión sin cifrar,
    **entonces** no se entrega ningún contenido del portal.
+3. **Dado** el servicio en operación, **cuando** un cliente ofrece como máximo TLS 1.1,
+   **entonces** la conexión se rechaza.
 
 ---
 
@@ -182,7 +184,7 @@ estimado con el límite.
 
 - **FR-001**: El servicio DEBE ofrecer una única dirección de acceso para los comercios.
 - **FR-002**: La dirección NO DEBE cambiar cuando se reemplaza el servidor.
-- **FR-003**: El servicio DEBE entregar contenido solo por HTTPS.
+- **FR-003**: El servicio DEBE entregar contenido solo por HTTPS, con TLS 1.2 o superior.
 - **FR-004**: El servidor NO DEBE aceptar conexiones directas desde internet en ningún puerto.
 - **FR-005**: La administración del servidor DEBE exigir una identidad personal autorizada.
 - **FR-006**: Cada documento nuevo DEBE copiarse fuera del servidor en 5 minutos como máximo.
@@ -215,7 +217,7 @@ El recurso que cumple cada requisito se asigna en el plan.
 |---|---|---|
 | FR-001 | N1 | Descargar un PDF desde una red externa |
 | FR-002 | N1 | Comparar la dirección antes y después de un reemplazo |
-| FR-003 | N1 | Intentar una conexión sin cifrar |
+| FR-003 | N1 | Intentar una conexión sin cifrar y otra con TLS 1.1 |
 | FR-004 | N2 | Buscar puertos abiertos desde una red externa |
 | FR-005 | N2 | Intentar el acceso con y sin autorización |
 | FR-006 | N3 | Medir el tiempo entre la creación de un PDF y su copia |

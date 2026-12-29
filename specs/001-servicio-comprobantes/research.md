@@ -47,6 +47,15 @@ sin contar el descuento por uso continuo. El tipo es una variable del módulo.
   de una VM sana.
 - La imagen se fija por nombre, no por familia. Con la familia, una imagen nueva reemplazaría la VM en
   un cambio que no lo pide.
+- La imagen debe ser x86-64, porque N2D no arranca imágenes ARM64. En Debian, las de ARM64 llevan `arm64`
+  en el nombre.
+
+### D1: versión mínima de TLS
+
+Sin una política propia, el balanceador acepta desde TLS 1.0
+([documentación](https://docs.cloud.google.com/load-balancing/docs/ssl-policies-concepts)). La política
+exige TLS 1.2 con el perfil `MODERN` y mantiene TLS 1.3. No se exige TLS 1.3 como mínimo porque dejaría
+fuera a los clientes que solo llegan a TLS 1.2.
 
 ### D4: retención con versionado
 
@@ -65,10 +74,13 @@ sin contar el descuento por uso continuo. El tipo es una variable del módulo.
   ([documentación](https://docs.cloud.google.com/storage/docs/access-control/iam-gcloud)). La VM tiene
   solo creación y lectura de objetos, sobre el bucket de documentos.
 - **Archivos en escritura**: la copia excluye los archivos modificados en el último minuto. Un PDF
-  copiado a medias no se podría corregir, porque la VM no puede reemplazar objetos.
+  copiado a medias no se podría corregir, porque la VM no puede reemplazar objetos. `rsync` recibe una
+  carpeta temporal con enlaces solo a los archivos completos. Así tampoco entra uno que se empiece a escribir
+  durante la copia.
 - **Alcance**: cada minuto se copian las carpetas con archivos modificados en la última hora; cada hora,
   todas las que están en disco. El criterio no es la fecha de la carpeta: un documento regenerado con
-  fecha anterior también debe copiarse en 5 minutos. No se copia el árbol completo cada minuto porque
+  fecha anterior también debe copiarse en 5 minutos. Se usa la fecha de cambio del sistema de archivos, que
+  incluye los archivos movidos con su fecha original. No se copia el árbol completo cada minuto porque
   `rsync` lista todo el destino en cada ejecución: con 5 años de documentos serían más de 7 millones de
   objetos por minuto, lo que excede el tiempo disponible y el presupuesto.
 - **Mismo nombre, otro contenido**: se conserva el original. El archivo nuevo permanece en disco,
