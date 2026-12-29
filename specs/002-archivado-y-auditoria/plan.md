@@ -92,7 +92,7 @@ Precios de lista en `us-central1`, consultados el 2026-12-29 en
 
 | Componente | USD al mes | Base |
 |---|---|---|
-| Línea base | 82 | Plan de la línea base |
+| Línea base | 82 | [Plan de la línea base](../001-servicio-comprobantes/plan.md#costo-estimado), con los precios principales confirmados en la calculadora |
 | Cambio de clase, desde el día 90 | 2,40 | 120.000 comprobantes al mes, USD 0,02 por cada 1.000 |
 | Registro de accesos | 0 | Cerca de 0,7 GiB al mes, con unas 12.000 entradas por día de 2 KB, supuestas. Los primeros 50 GiB por proyecto no se cobran |
 | **Total** | **Unos 85** | Límite: 150 |

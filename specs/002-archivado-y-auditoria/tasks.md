@@ -17,9 +17,9 @@ sirve cada tarea. La numeración continúa la de la [línea base](../001-servici
 
 **Objetivo**: la identidad de apply puede activar el registro, pero no cambiar roles.
 
-- [ ] T068 [P] [US2] Anotar la clase, la versión y la fecha de conservación de los dos PDF del bucket temporal, antes de que cambien, según el paso 5 de P11 en `specs/002-archivado-y-auditoria/quickstart.md` (FR-024)
+- [X] T068 [P] [US2] Anotar la clase, la versión y la fecha de conservación de los dos PDF del bucket temporal, antes de que cambien, según el paso 5 de P11 en `specs/002-archivado-y-auditoria/quickstart.md` (FR-024)
 - [X] T069 [P] [US1] Agregar a `bootstrap/bootstrap.sh` la API `logging.googleapis.com`, el rol personalizado de apply con su condición (D18) y el rol personalizado de lectura de plan (D19), y describirlos en `bootstrap/README.md` (FR-025)
-- [ ] T070 [US1] El autor ejecuta `bootstrap/bootstrap.sh` y corre P9 de `specs/002-archivado-y-auditoria/quickstart.md`. Aprobación (principio IV)
+- [X] T070 [US1] El autor ejecuta `bootstrap/bootstrap.sh` y corre P9 de `specs/002-archivado-y-auditoria/quickstart.md`. Aprobación (principio IV)
 
 **Verificación**: P9 pasa. Si falla, el trabajo se detiene y se usa la alternativa de D18.
 
@@ -38,8 +38,8 @@ sirve cada tarea. La numeración continúa la de la [línea base](../001-servici
 
 **Objetivo**: el cambio llega a `dev` por el pipeline y solo con las diferencias esperadas.
 
-- [ ] T075 [US3] Abrir el pull request de `002-archivado-y-auditoria` y revisar P10 contra el plan esperado de `specs/002-archivado-y-auditoria/plan.md`. Aprobación (FR-028)
-- [ ] T076 [US3] Integrar el pull request y aprobar el apply de `.github/workflows/deploy.yml`. Aprobación (FR-028)
+- [X] T075 [US3] Abrir el pull request de `002-archivado-y-auditoria` y revisar P10 contra el plan esperado de `specs/002-archivado-y-auditoria/plan.md`. Aprobación (FR-028)
+- [X] T076 [US3] Integrar el pull request y aprobar el apply de `.github/workflows/deploy.yml`. Aprobación (FR-028)
 
 **Verificación**: el plan muestra `1 to add, 1 to change, 0 to destroy` y el apply termina igual. Cualquier otra
 diferencia detiene la integración.
@@ -49,7 +49,7 @@ diferencia detiene la integración.
 **Objetivo**: cada requisito tiene evidencia en `docs/resultados.md`.
 
 - [ ] T077 [P] [US2] El 2026-12-30, revisar los dos PDF del bucket temporal y después borrarlo, según los pasos 6 y 7 de P11 en `specs/002-archivado-y-auditoria/quickstart.md`. Aprobación (FR-022, FR-024)
-- [ ] T078 [P] [US2] Correr los pasos 1 a 4 de P11 sobre `dev`, según `specs/002-archivado-y-auditoria/quickstart.md`. Aprobación (FR-021 a FR-024)
+- [X] T078 [P] [US2] Correr los pasos 1 a 4 de P11 sobre `dev`, según `specs/002-archivado-y-auditoria/quickstart.md`. Aprobación (FR-021 a FR-024)
 - [ ] T079 [P] [US1] Correr P12 de `specs/002-archivado-y-auditoria/quickstart.md` y eliminar la cuenta temporal. Aprobación (FR-025, FR-026, FR-027)
 - [ ] T080 [US3] Correr P13 con las horas de registro disponibles antes de destruir el ambiente, y anotar el costo, declarado como estimado, en `specs/002-archivado-y-auditoria/plan.md` (FR-029)
 - [ ] T081 Registrar P9 a P13 en `docs/resultados.md`, sin correos, y publicar los resultados con un pull request. Aprobación

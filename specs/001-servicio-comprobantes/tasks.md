@@ -111,7 +111,7 @@ cuál sirve cada tarea, porque la red, el bucket y la VM sirven a varias.
 **Objetivo**: primer apply, siempre por el pipeline.
 
 - [ ] T052 [US5] Marcar el pull request como listo y revisar el plan completo que publica `.github/workflows/pull-request.yml`. Aprobación (FR-015)
-- [ ] T053 [US5] Integrar sin squash, aprobar el apply de `.github/workflows/deploy.yml` y registrar la hora de integración y la de la primera respuesta de `/health`. Aprobación (FR-015, FR-016, FR-018)
+- [X] T053 [US5] Integrar sin squash, aprobar el apply de `.github/workflows/deploy.yml` y registrar la hora de integración y la de la primera respuesta de `/health`. Integración: 2026-12-29, 08:00:18 (UTC-5). La primera respuesta de `/health` no se cronometró. Aprobación (FR-015, FR-016, FR-018)
 - [ ] T054 [US5] Si el apply falla al crear un recurso, corregirlo en `modules/receipt_service/` con un pull request aparte y repetir la aprobación. Aprobación (FR-015, FR-016)
 
 **Verificación**: `https://<IP>/health` responde `200`.
@@ -120,16 +120,16 @@ cuál sirve cada tarea, porque la red, el bucket y la VM sirven a varias.
 
 **Objetivo**: demostrar cada requisito con las pruebas P1 a P8 de [quickstart.md](./quickstart.md). El ambiente queda desplegado.
 
-- [ ] T055 Crear una rama nueva desde `main` y `docs/resultados.md` con prueba, requisito, fecha, resultado y evidencia, y el registro de las excepciones a FR-015 (FR-015, FR-017)
-- [ ] T056 [US1] Ejecutar P1 y anotar el resultado en `docs/resultados.md` (FR-001, FR-003)
-- [ ] T057 [US4] Ejecutar P2, con la cuenta de servicio temporal, anotar el resultado y el error de IAP en `docs/resultados.md`, y eliminar la cuenta y sus permisos. Aprobación (FR-004, FR-005)
-- [ ] T058 [US2] Ejecutar P3 y anotar el resultado en `docs/resultados.md` (FR-006, FR-007, FR-008, FR-009, FR-010)
-- [ ] T059 [US3] Ejecutar P4 en sus dos casos, aplicación detenida y VM eliminada, medir el corte de cada uno y anotar el resultado en `docs/resultados.md`. Aprobación (FR-002, FR-011, FR-012, FR-013, FR-014)
-- [ ] T060 [US2] Ejecutar P5 y anotar el resultado en `docs/resultados.md` (FR-020)
+- [X] T055 Crear una rama nueva desde `main` y `docs/resultados.md` con prueba, requisito, fecha, resultado y evidencia, y el registro de las excepciones a FR-015 (FR-015, FR-017)
+- [X] T056 [US1] Ejecutar P1 y anotar el resultado en `docs/resultados.md` (FR-001, FR-003)
+- [X] T057 [US4] Ejecutar P2, con la cuenta de servicio temporal, anotar el resultado y el error de IAP en `docs/resultados.md`, y eliminar la cuenta y sus permisos. Aprobación (FR-004, FR-005)
+- [X] T058 [US2] Ejecutar P3 y anotar el resultado en `docs/resultados.md` (FR-006, FR-007, FR-008, FR-009, FR-010)
+- [X] T059 [US3] Ejecutar P4 en sus dos casos, aplicación detenida y VM eliminada, medir el corte de cada uno y anotar el resultado en `docs/resultados.md`. Aprobación (FR-002, FR-011, FR-012, FR-013, FR-014)
+- [X] T060 [US2] Ejecutar P5 y anotar el resultado en `docs/resultados.md` (FR-020)
 - [ ] T061 [US5] Ejecutar P6 con dos pull requests, uno para un cambio de plantilla en `modules/receipt_service/compute.tf` y otro que solo toque documentos, y anotar el resultado en `docs/resultados.md`. Aprobación (FR-013, FR-015, FR-016, FR-017)
-- [ ] T062 [US6] Calcular P7 con el tiempo de T009, el de T025 y el del primer despliegue (T053), y anotar el total y la espera de aprobación en `docs/resultados.md`. Si hubo correcciones (T054), indicar que la medición no es limpia (FR-018)
-- [ ] T063 [US6] Confirmar los precios en la calculadora de Google Cloud, según P8, y actualizar `specs/001-servicio-comprobantes/plan.md` (FR-019)
-- [ ] T064 Completar `README.md`: propósito, arquitectura, despliegue, segundo ambiente, resultados, costo, limitaciones y destrucción (FR-018, FR-019)
+- [X] T062 [US6] Calcular P7 con el tiempo de T009, el de T025 y el del primer despliegue (T053), y anotar el total y la espera de aprobación en `docs/resultados.md`. Si hubo correcciones (T054), indicar que la medición no es limpia (FR-018)
+- [X] T063 [US6] Confirmar los precios en la calculadora de Google Cloud, según P8, y actualizar `specs/001-servicio-comprobantes/plan.md` (FR-019)
+- [X] T064 Completar `README.md`: propósito, arquitectura, despliegue, segundo ambiente, resultados, costo, limitaciones y destrucción (FR-018, FR-019)
 - [ ] T065 [US5] Abrir e integrar el pull request con `docs/resultados.md`, `README.md` y el costo confirmado. Aprobación (FR-015, FR-017)
 
 **Verificación**: cada requisito tiene un resultado con evidencia en `main`.
