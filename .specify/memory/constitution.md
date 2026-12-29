@@ -16,6 +16,9 @@ Sync Impact Report
 Todo cambio DEBE empezar en `spec.md`. No se escribe código para un comportamiento que la
 especificación no describa.
 
+Se exceptúan los cambios que no alteran ningún requisito, como subir la versión de un proveedor.
+Aun así, esos cambios exigen un pull request con el plan revisado.
+
 Motivo: la intención se revisa antes que la implementación.
 
 ### II. Trazabilidad de cada requisito
@@ -88,4 +91,4 @@ Esta constitución prevalece sobre cualquier otra práctica del proyecto.
 - **Cumplimiento**: cada plan y cada pull request DEBEN verificarse contra estos principios. Toda
   excepción se justifica por escrito en el plan.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-28 | **Last Amended**: 2026-12-28
+**Version**: 1.0.1 | **Ratified**: 2026-12-28 | **Last Amended**: 2026-12-28
