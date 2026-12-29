@@ -1,0 +1,28 @@
+# Contrato del módulo `receipt_service`
+
+## Entradas
+
+| Variable | Descripción | Valor en `dev` |
+|---|---|---|
+| `project_id` | Proyecto de Google Cloud | Definido por ambiente |
+| `region`, `zone` | Ubicación | `us-central1`, `us-central1-a` |
+| `environment` | Nombre del ambiente; prefijo de los recursos | `dev` |
+| `machine_type` | Tipo de VM | `n2d-custom-2-4096` |
+| `boot_image` | Imagen exacta de Debian 12 | Fijada |
+| `boot_disk_size_gb` | Tamaño del disco | `30` |
+| `vm_service_account_email` | Identidad de la VM, creada por el bootstrap | Definida por ambiente |
+| `certificate_name` | Certificado cargado por el bootstrap | Definido por ambiente |
+| `retention_days` | Conservación de las copias | `1826` |
+| `local_retention_days` | Permanencia en disco | `7` |
+| `documents_deletable` | Permite destruir el bucket con su contenido | `false` |
+
+Las etiquetas `aplicacion`, `ambiente`, `centro_costo` y `administrado_por` se definen en el proveedor de
+cada ambiente.
+
+## Salidas
+
+| Salida | Uso |
+|---|---|
+| `service_ip` | Dirección del servicio |
+| `documents_bucket` | Pruebas de conservación |
+| `instance_group` | Pruebas de reemplazo |
