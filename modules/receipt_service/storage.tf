@@ -1,5 +1,5 @@
 resource "google_storage_bucket" "documents" {
-  #checkov:skip=CKV_GCP_62:Ninguna necesidad del caso pide registrar los accesos al bucket.
+  #checkov:skip=CKV_GCP_62:Los accesos se registran con la auditoría de Cloud Storage (audit.tf). Los registros de uso exigen otro bucket y Google no garantiza su entrega.
   project                     = var.project_id
   name                        = var.documents_bucket_name
   location                    = var.region
@@ -13,6 +13,18 @@ resource "google_storage_bucket" "documents" {
 
   soft_delete_policy {
     retention_duration_seconds = 7 * 24 * 60 * 60
+  }
+
+  lifecycle_rule {
+    action {
+      type          = "SetStorageClass"
+      storage_class = "COLDLINE"
+    }
+
+    condition {
+      age            = 90
+      matches_prefix = ["comprobantes/"]
+    }
   }
 
   dynamic "retention_policy" {
