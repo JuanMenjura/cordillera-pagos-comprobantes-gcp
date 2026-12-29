@@ -49,11 +49,11 @@ Revisión posterior al diseño: sin cambios. Ningún principio necesita excepci�
 ### Excepciones a FR-015
 
 FR-015 pide que todo cambio de infraestructura muestre su efecto y se apruebe en el pipeline. Tres cambios
-se hacen con `gcloud`, fuera de él:
+se hacen fuera de él, desde el equipo del autor:
 
 | Excepción | Motivo | Quién aprueba | Registro |
 |---|---|---|---|
-| Bootstrap (T009) | El pipeline necesita el estado y las identidades que crea | El autor, antes de ejecutarlo | Script en el pull request, `docs/resultados.md` y registros de auditoría de Google Cloud |
+| Bootstrap (T009), con la creación del estado vacío mediante `terraform init` | El pipeline necesita el estado y las identidades que crea. La identidad de plan solo lee y no puede crear el estado | El autor, antes de ejecutarlo | Script en el pull request, `docs/resultados.md` y registros de auditoría de Google Cloud |
 | VM temporal para comprobar Python 3 y borrado de la red `default` (T034) | La comprobación va antes del primer apply, y la VM se borra al terminar. La red `default` la crea Google Cloud, no Terraform, y permite SSH desde internet | El autor, antes de cada acción | `docs/resultados.md` y registros de auditoría de Google Cloud |
 | Cuenta de servicio temporal de P2 (T057) | Es parte de una prueba, no del servicio, y se elimina al terminar | El autor, antes de crearla | `docs/resultados.md` y registros de auditoría de Google Cloud |
 

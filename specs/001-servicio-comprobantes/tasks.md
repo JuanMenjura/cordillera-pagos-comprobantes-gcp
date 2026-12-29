@@ -55,8 +55,8 @@ cuál sirve cada tarea, porque la red, el bucket y la VM sirven a varias.
 - [X] T022 [US5] Agregar a `.github/workflows/pull-request.yml` el plan con la identidad de lectura, publicado como comentario (`data-model.md`, `Cambio de infraestructura.Efecto previsto`) (FR-015)
 - [X] T023 [US5] Crear `.github/workflows/deploy.yml` con el plan guardado como artefacto de 1 día y una ejecución por ambiente a la vez. Debe indicar si el plan tiene cambios (FR-016)
 - [X] T024 [US5] Agregar a `.github/workflows/deploy.yml` el apply del plan guardado, en el environment `dev` y con la identidad de apply. Si el plan no tiene cambios, se omiten la aprobación y el apply (`data-model.md`, `Cambio de infraestructura.Aprobador y fecha` y `Cambio de infraestructura.Resultado`) (FR-015, FR-016, FR-017)
-- [ ] T025 [US5] Aplicar la protección de `main` y el environment `dev`, y crear las variables del repositorio, según `bootstrap/README.md`, y registrar cuánto tarda, para P7. Aprobación (`data-model.md`, `Cambio de infraestructura.Autor y contenido`) (FR-015, FR-017)
-- [ ] T026 [US5] Publicar la rama, abrir el pull request en borrador hacia `main` y revisar el plan de la red que publica `.github/workflows/pull-request.yml`. Aprobación (FR-015)
+- [X] T025 [US5] Aplicar la protección de `main` y el environment `dev`, y crear las variables del repositorio, según `bootstrap/README.md`, y registrar cuánto tarda, para P7. Configuración: unos 6 min. Hasta el primer plan en verde, con el diagnóstico del estado inicial incluido: unos 13 min. Son estimaciones a partir de la hora de los mensajes; no se cronometraron. Aprobación (`data-model.md`, `Cambio de infraestructura.Autor y contenido`) (FR-015, FR-017)
+- [X] T026 [US5] Publicar la rama, abrir el pull request en borrador hacia `main` y revisar el plan de la red que publica `.github/workflows/pull-request.yml`. Aprobación (FR-015)
 
 **Verificación**: el pull request en borrador muestra las verificaciones en verde y un plan con solo la red y dos reglas.
 

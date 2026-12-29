@@ -9,6 +9,7 @@ recursos. Es una excepción a FR-015, declarada en el
 
 - Proyecto de Google Cloud con facturación activa, usado solo por este ambiente.
 - Rol de propietario en el proyecto.
+- Terraform 1.17.3.
 - `gcloud`, `openssl` y `gh`, con sesión iniciada en `gcloud` y en `gh`.
 - Repositorio público en GitHub, con la rama `main`.
 
@@ -35,6 +36,20 @@ N2D, se usa `machine_type = "e2-custom-2-4096"`.
 
 El certificado vence a los 365 días. Para renovarlo se carga otro con un nombre nuevo y se cambia
 `certificate_name` por pull request.
+
+## Estado inicial
+
+Se ejecuta una vez, después del script y antes del primer pull request, con el bucket de estado ya escrito
+en `environments/dev/backend.tf`:
+
+```bash
+gcloud auth application-default login
+terraform -chdir=environments/dev init -lockfile=readonly
+```
+
+Si el estado no existe, `terraform init` crea uno vacío en el bucket. La identidad de plan solo lee, así que
+el primer plan del pipeline fallaría. Lo crea el administrador para no darle permiso de escritura a esa
+identidad. Repetir el comando no cambia el estado.
 
 ## Borrado de la red `default`
 

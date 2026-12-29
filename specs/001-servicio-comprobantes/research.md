@@ -144,6 +144,12 @@ necesita el módulo. Tampoco `roles/compute.admin`, que los reúne todos.
 - El nombre del bucket de documentos se define antes del bootstrap, porque la condición lo necesita.
 - La identidad de apply puede usar la identidad de la VM, y ninguna otra, para crear la VM.
 
+### D12: estado inicial
+
+Si el estado no existe, el backend `gcs` lo crea durante `terraform init`, y `-lock=false` no lo evita. El
+administrador lo crea una vez, vacío, después del bootstrap. Así la identidad de plan sigue siendo de solo
+lectura.
+
 ### D13: plan guardado en un repositorio público
 
 Cualquier usuario de GitHub puede descargar los artefactos de un repositorio público
