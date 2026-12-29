@@ -25,7 +25,7 @@ cuál sirve cada tarea, porque la red, el bucket y la VM sirven a varias.
 - [X] T006 [US1] Agregar a `bootstrap/bootstrap.sh` el certificado autofirmado: crear la llave en una carpeta temporal, cargarlo y borrar la llave, según D8 (FR-003)
 - [X] T007 Agregar a `bootstrap/bootstrap.sh` la consulta de cuota N2D en la región, con aviso si no alcanza (FR-018)
 - [X] T008 Escribir `bootstrap/README.md`: requisitos, ejecución, protección de `main`, environment `dev`, variables del repositorio y retiro del bootstrap (FR-015, FR-018)
-- [ ] T009 Ejecutar `bootstrap/bootstrap.sh` y registrar cuánto tarda, para P7. Aprobación (FR-018)
+- [X] T009 Ejecutar `bootstrap/bootstrap.sh` y registrar cuánto tarda, para P7. Primera ejecución: 2 min 50 s. Segunda: 1 min 16 s, sin crear recursos. 16 vCPU N2D libres. Aprobación (FR-018)
 
 **Verificación**: una segunda ejecución no crea ni cambia nada, y no queda ninguna llave en el disco.
 
@@ -33,15 +33,15 @@ cuál sirve cada tarea, porque la red, el bucket y la VM sirven a varias.
 
 **Objetivo**: ambiente `dev` inicializado y red sin entrada directa desde internet.
 
-- [ ] T010 Crear `environments/dev/versions.tf` con las versiones exactas de Terraform y del proveedor (FR-018)
-- [ ] T011 [P] Crear `environments/dev/backend.tf` con el bucket de estado (FR-017, FR-018)
-- [ ] T012 [P] Crear `environments/dev/variables.tf` y `environments/dev/terraform.tfvars` con el proyecto, la ubicación y el ambiente, según el [contrato del módulo](./contracts/module.md). Las demás entradas se agregan en la tarea que las usa (FR-018)
-- [ ] T013 Crear `environments/dev/main.tf` con el proveedor, las cuatro etiquetas de costo y la llamada al módulo (FR-018, FR-019)
-- [ ] T014 Crear `modules/receipt_service/variables.tf` con las entradas de proyecto, ubicación y ambiente (FR-018)
-- [ ] T015 [US4] Crear la red y la subred con Private Google Access en `modules/receipt_service/network.tf`, según D6 (FR-004)
-- [ ] T016 [US4] Agregar a `modules/receipt_service/network.tf` la regla que permite el puerto 8080 solo desde los rangos del balanceador (FR-004)
-- [ ] T017 [US4] Agregar a `modules/receipt_service/network.tf` la regla que permite el puerto 22 solo desde el rango de IAP, según D7 (FR-004, FR-005)
-- [ ] T018 Generar `environments/dev/.terraform.lock.hcl` para macOS y Linux, porque el pipeline corre en Linux (FR-018)
+- [X] T010 Crear `environments/dev/versions.tf` con las versiones exactas de Terraform y del proveedor (FR-018)
+- [X] T011 [P] Crear `environments/dev/backend.tf` con el bucket de estado (FR-017, FR-018)
+- [X] T012 [P] Crear `environments/dev/variables.tf` y `environments/dev/terraform.tfvars` con el proyecto, la ubicación y el ambiente, según el [contrato del módulo](./contracts/module.md). Las demás entradas se agregan en la tarea que las usa (FR-018)
+- [X] T013 Crear `environments/dev/main.tf` con el proveedor, las cuatro etiquetas de costo y la llamada al módulo (FR-018, FR-019)
+- [X] T014 Crear `modules/receipt_service/variables.tf` con las entradas de proyecto, ubicación y ambiente (FR-018)
+- [X] T015 [US4] Crear la red y la subred con Private Google Access en `modules/receipt_service/network.tf`, según D6 (FR-004)
+- [X] T016 [US4] Agregar a `modules/receipt_service/network.tf` la regla que permite el puerto 8080 solo desde los rangos del balanceador (FR-004)
+- [X] T017 [US4] Agregar a `modules/receipt_service/network.tf` la regla que permite el puerto 22 solo desde el rango de IAP, según D7 (FR-004, FR-005)
+- [X] T018 Generar `environments/dev/.terraform.lock.hcl` para macOS y Linux, porque el pipeline corre en Linux (FR-018)
 
 **Verificación**: `terraform validate` pasa en local.
 
