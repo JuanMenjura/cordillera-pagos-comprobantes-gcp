@@ -42,6 +42,9 @@ jobs:
           terraform -chdir=environments/dev init -backend=false -input=false -lockfile=readonly
           terraform -chdir=environments/dev validate
 
+      - name: Pruebas locales
+        run: python3 -m unittest discover -s tests
+
       - name: TFLint
         env:
           GITHUB_TOKEN: ${{ github.token }}
