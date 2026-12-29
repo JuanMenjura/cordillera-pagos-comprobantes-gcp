@@ -18,12 +18,13 @@ resource "google_compute_health_check" "load_balancer" {
 }
 
 resource "google_compute_backend_service" "server" {
-  project               = var.project_id
-  name                  = "${var.environment}-receipts"
-  load_balancing_scheme = "EXTERNAL_MANAGED"
-  protocol              = "HTTP"
-  port_name             = "http"
-  health_checks         = [google_compute_health_check.load_balancer.id]
+  project                         = var.project_id
+  name                            = "${var.environment}-receipts"
+  load_balancing_scheme           = "EXTERNAL_MANAGED"
+  protocol                        = "HTTP"
+  port_name                       = "http"
+  health_checks                   = [google_compute_health_check.load_balancer.id]
+  connection_draining_timeout_sec = 10
 
   backend {
     group = google_compute_instance_group_manager.server.instance_group
