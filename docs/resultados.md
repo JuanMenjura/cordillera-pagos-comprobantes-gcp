@@ -162,7 +162,7 @@ plan del pull request antes del despliegue. La solución quedó documentada en
 
 | Requisito | Fecha | Esperado | Resultado |
 |---|---|---|---|
-| FR-019 | 2026-12-29 | USD 150 al mes o menos | Cumple: USD 76,69 en la calculadora y unos 85 en total, estimado |
+| FR-019 | 2026-12-29 | USD 150 al mes o menos | Cumple en el ambiente inicial: USD 76,69 en la calculadora y unos 100 en total, estimado. En marzo, unos 137 |
 
 | Componente en la calculadora de Google Cloud, `us-central1` | USD al mes |
 |---|---|
@@ -173,8 +173,21 @@ plan del pull request antes del despliegue. La solución quedó documentada en
 
 - **Evidencia**: [exportación de la calculadora](calculadora_gcp.csv), con precios del 2026-12-29.
 - **Comparación con el plan**: coinciden los precios de la VM, el disco y la regla de reenvío.
-- **No incluye**: las operaciones del bucket, la salida a internet ni el cambio de clase. El
-  [plan](../specs/002-archivado-y-auditoria/plan.md#costo-estimado) los estima aparte, y con ellos el total es de unos USD 85.
+- **La calculadora no incluye** la salida a internet, las operaciones del bucket ni el cambio de clase. El
+  [plan](../specs/002-archivado-y-auditoria/plan.md#costo-estimado) los estima aparte:
+
+| Concepto | USD al mes |
+|---|---|
+| Calculadora | 76,69 |
+| Salida a internet: 100 GB, que son 93,1 GiB, a [USD 0,19 por GiB](https://cloud.google.com/vpc/network-pricing) hacia Suramérica | 17,70 |
+| Operaciones del bucket | 3,00 |
+| Cambio de clase, desde el día 90 | 2,40 |
+| **Total estimado** | **99,79** |
+
+- **En marzo**, con descargas al triple: unos USD 137 al inicio y **unos 148 con 5 años de documentos, casi sin margen**.
+  El volumen de descargas es un supuesto (S14): hay que medir las descargas reales antes de llegar a ese volumen.
+- **Corrección**: la primera estimación, de unos USD 85, contaba la salida a internet de solo 24 GB y no
+  sumaba el tráfico que procesa el balanceador.
 
 ## P9. Límite de la identidad de apply
 
@@ -269,7 +282,7 @@ La cuenta temporal y sus permisos se eliminaron, y se comprobó.
 
 | Requisito | Fecha | Esperado | Resultado |
 |---|---|---|---|
-| FR-029, SC-015 | 2026-12-29 | USD 150 al mes o menos | Cumple, **estimado**: el registro no agrega costo y el total sigue en unos USD 85 |
+| FR-029, SC-015 | 2026-12-29 | USD 150 al mes o menos | Cumple en el ambiente inicial, **estimado**: el registro no agrega costo. El total es de unos USD 100, y de unos 137 en marzo. Con 5 años de documentos, marzo llegaría a unos 148, casi sin margen ([P8](#p8-costo)) |
 
 | Dato | Valor | Tipo |
 |---|---|---|

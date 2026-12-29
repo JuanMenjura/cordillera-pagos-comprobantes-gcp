@@ -136,19 +136,26 @@ que no duplica recursos.
 
 Precios de lista en `us-central1` con 730 horas. La VM, el disco, la regla de reenvío, el tráfico que procesa el
 balanceador y el almacenamiento del primer mes se confirmaron en la calculadora de Google Cloud el 2026-12-29: USD 76,69
-([P8](../../docs/resultados.md#p8-costo)). Las operaciones del bucket y la salida a internet son estimaciones de este plan.
+([P8](../../docs/resultados.md#p8-costo)). Ese valor **no incluye** las operaciones del bucket ni la salida a internet, que
+estima este plan.
 
 | Componente | USD al mes | Base |
 |---|---|---|
 | Regla de reenvío | 18,25 | USD 0,025 por hora |
-| VM `n2d-custom-2-4096` | 53 | USD 0,0288771 por vCPU-hora y 0,0038703 por GiB-hora, sin descuento por uso continuo |
-| Disco de 30 GB | 3 | Confirmado en la calculadora |
-| Operaciones del bucket | 3 | Listados de la copia cada minuto (D5) |
-| Almacenamiento y tráfico, primer mes | Menos de 5 | 0,8 GB por día |
-| **Total** | **82** | Límite: 150 |
+| Tráfico que procesa el balanceador | 1,60 | 100 GB en cada sentido, a USD 0,008 por GB |
+| VM `n2d-custom-2-4096` | 53,46 | USD 0,0288771 por vCPU-hora y 0,0038703 por GiB-hora, sin descuento por uso continuo |
+| Disco de 30 GB | 3,00 | Confirmado en la calculadora |
+| Almacenamiento, primer mes | 0,38 | 24 GB, a 0,8 GB por día (S1) |
+| Operaciones del bucket | 3,00 | Listados de la copia cada minuto (D5) |
+| Salida a internet | 17,70 | 100 GB de descargas (S14), que son 93,1 GiB, a [USD 0,19 por GiB](https://cloud.google.com/vpc/network-pricing) hacia Suramérica |
+| **Total** | **97,39, unos 97** | Límite: 150 |
 
 Con 5 años de documentos (1,75 TB), el almacenamiento sube a unos USD 35 al mes y el total llega a
-unos USD 116, por debajo del límite. El ambiente de prueba cuesta cerca de USD 2,50 por día.
+unos USD 132, por debajo del límite. El ambiente de prueba, casi sin descargas, cuesta cerca de USD 2,50 por día.
+
+**En marzo**, con descargas al triple, se suman unos USD 37: 35,40 de salida a internet y 1,60 del balanceador. El mes cuesta
+unos USD 134 al inicio y unos USD 169 con 5 años de documentos, por encima del límite. El archivado reduce ese valor: ver
+el [plan de la 002](../002-archivado-y-auditoria/plan.md#costo-estimado).
 
 ## Riesgos y puntos por verificar
 
