@@ -26,3 +26,4 @@ Herramientas: Claude y Claude Code, con GitHub Spec Kit. Se usaron para redactar
 | Resultados 002 | Conservar la medición fallida y declarar el incumplimiento de FR-026 sin cambiar el requisito | Resultados y limitación en la especificación | - |
 | README y diagrama | Lectura de 5 minutos para un evaluador: resumir y enlazar, con N6 y N10 en parte | README y diagrama | - |
 | Costo y cambio revisado | Confirmar los precios en la calculadora y declarar P6 en parte, sin pull requests solo para la prueba | P6 y P8 en resultados, planes y README | - |
+| Cierre | Medir un reemplazo planeado sin pull requests extra, destruir el ambiente y devolver `documents_deletable` a `false` | Resultados, README, plan y `documents_deletable` | - |

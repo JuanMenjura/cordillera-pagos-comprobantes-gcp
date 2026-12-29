@@ -94,7 +94,7 @@ Precios de lista en `us-central1`, consultados el 2026-12-29 en
 |---|---|---|
 | Línea base | 82 | [Plan de la línea base](../001-servicio-comprobantes/plan.md#costo-estimado), con los precios principales confirmados en la calculadora |
 | Cambio de clase, desde el día 90 | 2,40 | 120.000 comprobantes al mes, USD 0,02 por cada 1.000 |
-| Registro de accesos | 0 | Cerca de 0,7 GiB al mes, con unas 12.000 entradas por día de 2 KB, supuestas. Los primeros 50 GiB por proyecto no se cobran |
+| Registro de accesos | 0 | Cerca de 0,64 GiB al mes, estimado: 12.000 entradas por día, supuestas, de 1,9 KB, medidos en [P13](../../docs/resultados.md#p13-costo-del-registro). Los primeros 50 GiB por proyecto no se cobran |
 | **Total** | **Unos 85** | Límite: 150 |
 
 Con 5 años de documentos, el almacenamiento baja de unos USD 35 a unos USD 14 al mes, incluido el cambio de clase, y
