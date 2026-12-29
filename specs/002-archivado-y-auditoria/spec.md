@@ -194,11 +194,13 @@ El recurso que cumple cada requisito se asigna en el plan.
 - **Identidad del comercio**: cuando un comercio descarga una copia, el registro muestra la identidad del
   servidor, que es quien la lee. No muestra qué comercio la pidió. Saberlo exige la autorización por comercio,
   que la línea base deja en el software del proveedor.
+- **Rechazos de personas**: en una lectura rechazada de una persona, el registro puede no mostrar su identidad. FR-027 no
+  se garantiza en ese caso.
 - **Descargas recientes**: los documentos de los últimos 7 días se entregan desde el disco del servidor, y esas
   descargas no pasan por el almacenamiento.
 - **Cambio automático a los 90 días**: no se puede observar durante la entrega, porque ninguna copia tiene esa
-  antigüedad. Se comprueban la regla aplicada y el comportamiento de un comprobante de prueba que ya está en la
-  clase económica.
+  antigüedad. Se comprueban la regla aplicada, el comportamiento de un comprobante de prueba que ya está en la
+  clase económica y, en un almacenamiento temporal, un cambio automático sin esperar ese plazo.
 
 ## Fuera de alcance
 
