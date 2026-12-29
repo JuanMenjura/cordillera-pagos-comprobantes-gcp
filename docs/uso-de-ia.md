@@ -27,3 +27,4 @@ Herramientas: Claude y Claude Code, con GitHub Spec Kit. Se usaron para redactar
 | README y diagrama | Lectura de 5 minutos para un evaluador: resumir y enlazar, con N6 y N10 en parte | README y diagrama | - |
 | Costo y cambio revisado | Confirmar los precios en la calculadora y declarar P6 en parte, sin pull requests solo para la prueba | P6 y P8 en resultados, planes y README | - |
 | Cierre | Medir un reemplazo planeado sin pull requests extra, destruir el ambiente y devolver `documents_deletable` a `false` | Resultados, README, plan y `documents_deletable` | - |
+| Revisión final | Declarar el volumen de descargas, confirmar el precio de salida a internet y recalcular el costo, explicar el rechazo del apply y el origen de N9 y N10, justificar T054 y T061, y correr las pruebas locales en cada pull request | S14, costos, estado de las especificaciones, README, tareas, diagrama, y pruebas en `pull-request.yml` y su contrato | - |

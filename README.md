@@ -5,7 +5,8 @@ Este repositorio reemplaza su servidor único por un servicio con dirección fij
 documentos que se conservan 5 años. Todo cambio pasa por especificación, pull request, plan y aprobación.
 
 > **El ambiente está destruido.** Se eliminó el 2026-12-29, después de las pruebas, y se vuelve a crear desde el pipeline.
-> Mientras no exista, el plan de cualquier pull request muestra todo por crear, y su apply se rechaza a propósito.
+> Mientras no exista, el plan de cualquier pull request muestra todo por crear. Al integrarlo, el apply se rechaza a
+> propósito para no recrear el ambiente: esa ejecución de Deploy queda en rojo, pero no es un error del pipeline.
 
 ![Arquitectura del servicio](docs/arquitectura.png)
 
@@ -35,6 +36,10 @@ Diagrama editable: [arquitectura.drawio](docs/arquitectura.drawio).
 
 ## Necesidades y resultados
 
+N1 a N8 vienen del caso. N9 y N10 las numeró el autor a partir de la solicitud de Cumplimiento de la iteración 2.
+
+**Siglas**: N, necesidad; FR, requisito funcional; SC, criterio de éxito; D, decisión de diseño; P, prueba; T, tarea; S, supuesto.
+
 | Necesidad | Requisitos | Recurso | Verificación | Resultado |
 |---|---|---|---|---|
 | N1. Dirección HTTPS que no cambia | FR-001 a FR-003 | Balanceador con IP estática y TLS 1.2 | [P1](docs/resultados.md#p1-descarga-por-https), [P4](docs/resultados.md#p4-reemplazo-del-servidor) | Cumple |
@@ -44,7 +49,7 @@ Diagrama editable: [arquitectura.drawio](docs/arquitectura.drawio).
 | N5. Reemplazo en 5 minutos | FR-011 a FR-013 | Grupo administrado con autohealing | [P4](docs/resultados.md#p4-reemplazo-del-servidor) | Cumple tras corregirlo: 239 s y 132 s por falla, y 201 s en un reemplazo planeado |
 | N6. Cambios revisados por otra persona y auditables | FR-015 a FR-017, FR-028 | Rama protegida, plan guardado y environment con aprobación | [P6](docs/resultados.md#p6-cambio-revisado), [P10](docs/resultados.md#p10-solo-las-diferencias-esperadas) | **En parte**: nada se aplica sin aprobación y queda rastro, pero autor y aprobador son la misma persona. No se probó un cambio de plantilla |
 | N7. Reconstrucción en menos de 1 hora | FR-018 | Bootstrap, módulo y pipeline | [P7](docs/resultados.md#p7-reconstrucción) | Cumple: unos 18 min como máximo, estimado |
-| N8. USD 150 al mes como máximo | FR-019, FR-029 | Todos | [P8](docs/resultados.md#p8-costo), [P13](docs/resultados.md#p13-costo-del-registro) | Cumple: unos USD 85, estimado con los precios principales confirmados |
+| N8. USD 150 al mes como máximo | FR-019, FR-029 | Todos | [P8](docs/resultados.md#p8-costo), [P13](docs/resultados.md#p13-costo-del-registro) | Cumple en el ambiente inicial: unos USD 100, y 137 en marzo, estimados. Con 5 años de documentos, marzo llegaría a unos 148, casi sin margen |
 | N9. Archivar a menor costo tras 90 días | FR-021, FR-022 | Regla de ciclo de vida a Coldline | [P11](docs/resultados.md#p11-archivado) | Cumple en la regla aplicada. El cambio automático está pendiente de observar |
 | N10. Registrar todo acceso al almacenamiento | FR-025 a FR-027 | Data Access audit logs de Cloud Storage | [P12](docs/resultados.md#p12-registro-de-accesos) | **En parte**: un intento rechazado de sobrescribir se bloqueó, pero no quedó registrado |
 
@@ -84,18 +89,21 @@ python3 -m unittest discover -s tests
 - La licencia del software se ata al nombre del host, que se conserva en cada reemplazo.
 - Se pueden perder hasta 5 minutos de PDF nuevos, porque se regeneran.
 - Son 4.000 PDF por día de 200 KB, y el triple en marzo.
+- Son 500.000 descargas al mes desde Suramérica, unos 100 GB, y el triple en marzo.
 - El registro de accesos se conserva 30 días, el valor predeterminado. Cumplimiento debe confirmar si basta.
 
 Lista completa: [línea base](specs/001-servicio-comprobantes/spec.md#supuestos) y
 [archivado y registro](specs/002-archivado-y-auditoria/spec.md#supuestos).
 
-| Momento | USD al mes, estimado |
-|---|---|
-| Al inicio, con archivado y registro | Unos 85 |
-| Con 5 años de documentos | Unos 95. Sin archivado serían unos 116 |
+| Momento | Mes normal, USD estimados | Marzo, con descargas al triple |
+|---|---|---|
+| Al inicio, con archivado y registro | Unos 100 | Unos 137 |
+| Con 5 años de documentos | Unos 111. Sin archivado serían unos 132 | **Unos 148, casi sin margen**. Sin archivado serían unos 169 |
 
 La [calculadora de Google Cloud](docs/resultados.md#p8-costo) confirma USD 76,69 para la VM, el disco, el balanceador y el
-almacenamiento del primer mes. El resto lo estima el [plan](specs/002-archivado-y-auditoria/plan.md#costo-estimado).
+almacenamiento del primer mes. **No incluye la salida a internet**, unos USD 17,70. El resto lo estima el [plan](specs/002-archivado-y-auditoria/plan.md#costo-estimado).
+
+Hay que medir las descargas reales antes de llegar al volumen de 5 años.
 
 ## Limitaciones y fuera de alcance
 
