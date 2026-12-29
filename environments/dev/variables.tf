@@ -12,3 +12,23 @@ variable "environment" {
   description = "Nombre del ambiente; prefijo de los recursos"
   type        = string
 }
+
+variable "documents_bucket_name" {
+  description = "Nombre del bucket de documentos, el mismo de la condición del bootstrap"
+  type        = string
+}
+
+variable "retention_days" {
+  description = "Días que se conserva cada copia"
+  type        = number
+}
+
+variable "documents_deletable" {
+  description = "Retira la retención y permite destruir el bucket con su contenido"
+  type        = bool
+}
+
+variable "vm_service_account_email" {
+  description = "Identidad de la VM, creada por el bootstrap"
+  type        = string
+}

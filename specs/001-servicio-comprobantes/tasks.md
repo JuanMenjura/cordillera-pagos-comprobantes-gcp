@@ -64,12 +64,12 @@ cuál sirve cada tarea, porque la red, el bucket y la VM sirven a varias.
 
 **Objetivo**: copias conservadas 5 años y protegidas contra borrado.
 
-- [ ] T027 [US2] Crear el bucket en `modules/receipt_service/storage.tf`: acceso uniforme, prevención de acceso público, borrado temporal de 7 días y versionado para conservar cada versión (`data-model.md`, `Copia conservada.Versión`). Declarar `documents_bucket_name` en `modules/receipt_service/variables.tf` y conectarla desde `environments/dev/` (FR-008, FR-010)
-- [ ] T028 [US2] Agregar a `modules/receipt_service/storage.tf` la retención sin bloquear, con `retention_days` (`data-model.md`, `Copia conservada.Conservada hasta`). Declarar la variable en `modules/receipt_service/variables.tf` y conectarla desde `environments/dev/` (FR-007, FR-008)
-- [ ] T029 [US6] Agregar la variable `documents_deletable` a `modules/receipt_service/variables.tf` y usarla en `modules/receipt_service/storage.tf` para retirar la retención y permitir el borrado, según D4. Conectarla desde `environments/dev/` (FR-018)
-- [ ] T030 [US2] Dar a la identidad de la VM solo creación y lectura de objetos en `modules/receipt_service/storage.tf`. Declarar `vm_service_account_email` en `modules/receipt_service/variables.tf` y conectarla desde `environments/dev/` (FR-008)
-- [ ] T031 [US2] Crear `modules/receipt_service/outputs.tf` y `environments/dev/outputs.tf` con `documents_bucket` (FR-007)
-- [ ] T032 [US6] Crear `.github/workflows/destroy.yml`, manual, con plan de destrucción guardado y aprobación. Debe fallar si `documents_deletable` es `false` (FR-016, FR-018)
+- [X] T027 [US2] Crear el bucket en `modules/receipt_service/storage.tf`: acceso uniforme, prevención de acceso público, borrado temporal de 7 días y versionado para conservar cada versión (`data-model.md`, `Copia conservada.Versión`). Declarar `documents_bucket_name` en `modules/receipt_service/variables.tf` y conectarla desde `environments/dev/` (FR-008, FR-010)
+- [X] T028 [US2] Agregar a `modules/receipt_service/storage.tf` la retención sin bloquear, con `retention_days` (`data-model.md`, `Copia conservada.Conservada hasta`). Declarar la variable en `modules/receipt_service/variables.tf` y conectarla desde `environments/dev/` (FR-007, FR-008)
+- [X] T029 [US6] Agregar la variable `documents_deletable` a `modules/receipt_service/variables.tf` y usarla en `modules/receipt_service/storage.tf` para retirar la retención y permitir el borrado, según D4. Conectarla desde `environments/dev/` (FR-018)
+- [X] T030 [US2] Dar a la identidad de la VM solo creación y lectura de objetos en `modules/receipt_service/storage.tf`. Declarar `vm_service_account_email` en `modules/receipt_service/variables.tf` y conectarla desde `environments/dev/` (FR-008)
+- [X] T031 [US2] Crear `modules/receipt_service/outputs.tf` y `environments/dev/outputs.tf` con `documents_bucket` (FR-007)
+- [X] T032 [US6] Crear `.github/workflows/destroy.yml`, manual, con plan de destrucción guardado y aprobación. Debe fallar si `documents_deletable` es `false` (FR-016, FR-018)
 - [ ] T033 [US5] Publicar la rama y revisar en el pull request el plan de `.github/workflows/pull-request.yml`: retención de 1827 días y ningún permiso de borrado para la VM. Aprobación (FR-015)
 
 **Verificación**: las verificaciones siguen en verde, con cada excepción de Checkov justificada.
