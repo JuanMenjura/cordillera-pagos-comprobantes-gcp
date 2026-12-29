@@ -55,6 +55,8 @@ sin contar el descuento por uso continuo. El tipo es una variable del módulo.
   ([documentación](https://docs.cloud.google.com/storage/docs/bucket-lock)).
 - La variable `documents_deletable` vale `false`. En `true` retira la retención y permite borrar el
   bucket con su contenido. Solo se cambia por pull request, antes de destruir el ambiente.
+- El borrado temporal se declara en 7 días, el valor por defecto, para que no dependa de la configuración
+  de la plataforma. Tras la destrucción puede quedar un cobro mínimo durante esos días.
 
 ### D5: copia
 
@@ -87,6 +89,36 @@ El módulo construye la referencia al certificado con su nombre y no lo lee. El 
   principal.
 - El bootstrap crea la identidad de la VM. Así, la identidad de apply no necesita crear identidades ni
   asignar roles en el proyecto.
+
+### D11: permisos de la identidad de plan
+
+| Permiso | Alcance |
+|---|---|
+| `roles/compute.viewer` | Proyecto |
+| Rol personalizado con solo `storage.buckets.get` y `storage.buckets.getIamPolicy` | Proyecto |
+| `roles/storage.objectViewer` | Solo el bucket de estado |
+
+- La identidad de plan no puede leer documentos ni listar sus nombres. Solo ve la configuración y la
+  política de acceso de los buckets.
+- `roles/viewer` se descarta porque puede heredar la lectura de los objetos.
+- `roles/iam.securityReviewer` se descarta porque incluye `storage.objects.list`, que muestra los nombres
+  de los documentos. El módulo solo administra la política de acceso del bucket, y el rol personalizado
+  alcanza para leerla.
+- Permisos confirmados en la referencia de roles de
+  [Storage](https://docs.cloud.google.com/iam/docs/roles-permissions/storage),
+  [Compute](https://docs.cloud.google.com/iam/docs/roles-permissions/compute) e
+  [IAM](https://docs.cloud.google.com/iam/docs/roles-permissions/iam).
+
+### D11: permisos de Compute de la identidad de apply
+
+| Rol | Para qué |
+|---|---|
+| `roles/compute.networkAdmin` | Red, IP estática, verificaciones de estado y balanceador |
+| `roles/compute.securityAdmin` | Reglas de firewall |
+| `roles/compute.instanceAdmin.v1` | Plantilla, grupo administrado, VM y disco |
+
+`roles/compute.loadBalancerAdmin` no se usa: `networkAdmin` ya incluye los permisos del balanceador que
+necesita el módulo. Tampoco `roles/compute.admin`, que los reúne todos.
 
 ### D11: permisos de Storage de la identidad de apply
 

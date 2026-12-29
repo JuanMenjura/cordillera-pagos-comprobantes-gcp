@@ -36,7 +36,7 @@ aplicación usa solo lo que trae la imagen.
 | I. Especificación primero | El plan parte de `spec.md`; ningún recurso agrega comportamiento | Cumple |
 | II. Trazabilidad | Tabla de requisitos, recursos y verificación en este plan | Cumple |
 | III. Sin secretos | Identidad federada en vez de llaves; la llave TLS no pasa por Terraform (D8) | Cumple |
-| IV. Privilegio mínimo | Identidades separadas para la VM, el plan y el apply. La VM no puede borrar copias, y el apply solo administra el bucket de documentos (D11) | Cumple |
+| IV. Privilegio mínimo | Identidades separadas para la VM, el plan y el apply. La VM no puede borrar copias, el apply solo administra el bucket de documentos y el plan no puede leerlos (D11) | Cumple |
 | V. Versiones fijadas | Terraform, proveedor, imagen, herramientas y acciones con versión exacta | Cumple |
 | VI. Etiquetas de costo | Las cuatro etiquetas se definen en el proveedor; el bootstrap las pone en el bucket de estado y la plantilla en el disco de la VM | Cumple |
 | VII. Solo lo necesario | Sin Cloud NAT, sin CDN, sin monitoreo adicional | Cumple |
@@ -44,7 +44,18 @@ aplicación usa solo lo que trae la imagen.
 | IX. Idioma y estilo | Documentos y etiquetas en español; código en inglés | Cumple |
 | X. Historial | Un commit por tema, sin squash | Cumple |
 
-Revisión posterior al diseño: sin cambios. No hay excepciones que justificar.
+Revisión posterior al diseño: sin cambios. Ningún principio necesita excepción.
+
+### Excepciones a FR-015
+
+FR-015 pide que todo cambio de infraestructura muestre su efecto y se apruebe en el pipeline. Tres cambios
+se hacen con `gcloud`, fuera de él:
+
+| Excepción | Motivo | Quién aprueba | Registro |
+|---|---|---|---|
+| Bootstrap (T009) | El pipeline necesita el estado y las identidades que crea | El autor, antes de ejecutarlo | Script en el pull request, `docs/resultados.md` y registros de auditoría de Google Cloud |
+| VM temporal para comprobar Python 3 (T034) | La comprobación va antes del primer apply, y la VM se borra al terminar | El autor, antes de crearla | `docs/resultados.md` y registros de auditoría de Google Cloud |
+| Cuenta de servicio temporal de P2 (T057) | Es parte de una prueba, no del servicio, y se elimina al terminar | El autor, antes de crearla | `docs/resultados.md` y registros de auditoría de Google Cloud |
 
 ## Requisitos y recursos
 

@@ -52,8 +52,9 @@ aparece si la VM no existe o está apagada; los pasos 5 y 7 descartan esas causa
 4. Sobrescribirlo como administrador y listar las versiones con `gcloud storage ls -a`.
 5. Borrar el PDF del disco y esperar dos ciclos de copia.
 6. Solicitar el objeto sin autenticación.
+7. Crear un PDF nuevo en una carpeta de hace 30 días y medir cuánto tarda su copia.
 
-**Esperado**: la copia tarda 5 minutos como máximo y se conserva 5 años. La VM recibe un rechazo. La
+**Esperado**: las copias de los pasos 1 y 7 tardan 5 minutos como máximo, y se conservan 5 años. La VM recibe un rechazo. La
 versión original sigue disponible después de los pasos 4 y 5. El acceso anónimo falla.
 
 ## P4. Reemplazo del servidor (FR-002, FR-011 a FR-014, SC-003)
@@ -94,15 +95,15 @@ en disco.
 3. Aprobarlo y comparar el resultado con el plan guardado.
 4. Localizar autor, aprobador, fecha y contenido.
 5. Comprobar que la VM se reemplazó con el mismo nombre y sin una segunda VM activa.
-6. Integrar un cambio que solo toque documentos.
+6. Integrar otro pull request que solo toque documentos.
 
 **Esperado**: nada se aplica antes de la aprobación, el resultado coincide con el plan y los cuatro datos
 están disponibles. El cambio de documentos no pide aprobación ni ejecuta el apply.
 
 ## P7. Reconstrucción (FR-018)
 
-Sin ambiente desplegado, seguir solo la documentación del repositorio. Sumar lo que tarda el bootstrap y
-lo que pasa entre la integración en `main` y la primera respuesta de `/health`. El primer despliegue sirve
+Sin ambiente desplegado, seguir solo la documentación del repositorio. Sumar lo que tardan el bootstrap y
+la configuración de GitHub, y lo que pasa entre la integración en `main` y la primera respuesta de `/health`. El primer despliegue sirve
 como medición si no necesitó correcciones. Registrar el total y, por aparte, la espera de la aprobación.
 
 **Esperado**: menos de 1 hora.
@@ -120,3 +121,5 @@ Solo a pedido del autor. Tras las pruebas, el ambiente queda desplegado.
 1. Integrar un pull request con `documents_deletable = true`.
 2. Ejecutar `destroy.yml` y aprobarlo.
 3. Comprobar que no quedan VM, balanceador, IP ni bucket de documentos.
+
+El borrado temporal conserva los objetos 7 días más, así que puede quedar un cobro mínimo.
