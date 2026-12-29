@@ -54,7 +54,7 @@ se hacen con `gcloud`, fuera de él:
 | Excepción | Motivo | Quién aprueba | Registro |
 |---|---|---|---|
 | Bootstrap (T009) | El pipeline necesita el estado y las identidades que crea | El autor, antes de ejecutarlo | Script en el pull request, `docs/resultados.md` y registros de auditoría de Google Cloud |
-| VM temporal para comprobar Python 3 (T034) | La comprobación va antes del primer apply, y la VM se borra al terminar | El autor, antes de crearla | `docs/resultados.md` y registros de auditoría de Google Cloud |
+| VM temporal para comprobar Python 3 y borrado de la red `default` (T034) | La comprobación va antes del primer apply, y la VM se borra al terminar. La red `default` la crea Google Cloud, no Terraform, y permite SSH desde internet | El autor, antes de cada acción | `docs/resultados.md` y registros de auditoría de Google Cloud |
 | Cuenta de servicio temporal de P2 (T057) | Es parte de una prueba, no del servicio, y se elimina al terminar | El autor, antes de crearla | `docs/resultados.md` y registros de auditoría de Google Cloud |
 
 ## Requisitos y recursos

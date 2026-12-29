@@ -89,6 +89,8 @@ El módulo construye la referencia al certificado con su nombre y no lo lee. El 
   principal.
 - El bootstrap crea la identidad de la VM. Así, la identidad de apply no necesita crear identidades ni
   asignar roles en el proyecto.
+- Con varios equipos o ambientes, las identidades pasarían a un pipeline propio aprobado por Seguridad, y
+  solo la primera identidad se crearía a mano. Aquí se usa un script porque hay un solo ambiente.
 
 ### D11: permisos de la identidad de plan
 
