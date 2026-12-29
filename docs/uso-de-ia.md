@@ -16,3 +16,5 @@ Herramientas: Claude y Claude Code, con GitHub Spec Kit. Se usaron para redactar
 | Red | Escribir la regla del balanceador | - | Regla de firewall del puerto 8080 |
 | Pipeline | Permisos mínimos por job, acciones fijadas por SHA y un único comentario del plan | Crear el estado inicial en el bootstrap, sin ampliar permisos | Justificación de la excepción de Checkov |
 | Bucket | Escribir la retención y decidir la excepción de Checkov | - | Retención del bucket y justificación de CKV_GCP_62 |
+| VM y aplicación | Delegar la escritura del código con límites: solo archivos y pruebas locales, sin excepciones de Checkov, y revisarlo antes de publicarlo. Conservar las pruebas locales y fijar el nombre exacto de la imagen, tras un primer intento con una ARM64 | - | Imagen de arranque |
+| Balanceador | Exigir TLS 1.2 o superior y comprobar que TLS 1.1 se rechaza | Trazabilidad de FR-003 y prueba P1 | Política TLS 1.2 y FR-003 |
