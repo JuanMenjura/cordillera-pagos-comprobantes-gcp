@@ -50,7 +50,7 @@ N1 a N8 vienen del caso. N9 y N10 las numeró el autor a partir de la solicitud 
 | N6. Cambios revisados por otra persona y auditables | FR-015 a FR-017, FR-028 | Rama protegida, plan guardado y environment con aprobación | [P6](docs/resultados.md#p6-cambio-revisado), [P10](docs/resultados.md#p10-solo-las-diferencias-esperadas) | **En parte**: nada se aplica sin aprobación y queda rastro, pero autor y aprobador son la misma persona. No se probó un cambio de plantilla |
 | N7. Reconstrucción en menos de 1 hora | FR-018 | Bootstrap, módulo y pipeline | [P7](docs/resultados.md#p7-reconstrucción) | Cumple: unos 18 min como máximo, estimado |
 | N8. USD 150 al mes como máximo | FR-019, FR-029 | Todos | [P8](docs/resultados.md#p8-costo), [P13](docs/resultados.md#p13-costo-del-registro) | Cumple en el ambiente inicial: unos USD 100, y 137 en marzo, estimados. Con 5 años de documentos, marzo llegaría a unos 148, casi sin margen |
-| N9. Archivar a menor costo tras 90 días | FR-021, FR-022 | Regla de ciclo de vida a Coldline | [P11](docs/resultados.md#p11-archivado) | Cumple en la regla aplicada. El cambio automático está pendiente de observar |
+| N9. Archivar a menor costo tras 90 días | FR-021, FR-022 | Regla de ciclo de vida a Coldline | [P11](docs/resultados.md#p11-archivado) | Cumple: la regla de 90 días se aplicó, y el cambio automático se observó en un bucket temporal con edad 0. El plazo de 90 días no se observó |
 | N10. Registrar todo acceso al almacenamiento | FR-025 a FR-027 | Data Access audit logs de Cloud Storage | [P12](docs/resultados.md#p12-registro-de-accesos) | **En parte**: un intento rechazado de sobrescribir se bloqueó, pero no quedó registrado |
 
 FR-020 responde al incidente del disco lleno y cumple en [P5](docs/resultados.md#p5-retiro-del-disco).
@@ -113,8 +113,6 @@ Hay que medir las descargas reales antes de llegar al volumen de 5 años.
 - **Certificado autofirmado**: no hay dominio, y el navegador muestra una advertencia.
 - **Retención sin bloquear**: un administrador puede retirarla.
 - **Identidad del comercio**: el registro muestra al servidor que lee el bucket, no al comercio que descarga.
-
-**Pendiente**: el cambio de clase automático de [P11](docs/resultados.md#bucket-temporal), que se revisa el 2026-12-30.
 
 **Sin probar**: el reemplazo de la VM por un cambio de plantilla.
 

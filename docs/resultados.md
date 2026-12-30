@@ -8,8 +8,8 @@ Evidencia de P1, P2, P3 y P5: salida del script de pruebas del autor, ejecutado 
 las 08:29 (UTC-5) desde una red externa. P4, P9 y P12 usan otros scripts del autor, ejecutados el mismo día
 entre las 08:37 y las 10:16. Los scripts no están en el repositorio.
 
-El ambiente se [destruyó](#destrucción) el 2026-12-29, después de las pruebas. Solo queda pendiente el cambio de clase
-automático de [P11](#bucket-temporal).
+El ambiente se [destruyó](#destrucción) el 2026-12-29, después de las pruebas. El cambio de clase automático
+de [P11](#bucket-temporal) se comprobó el 2026-12-30 en un bucket temporal, que ya se eliminó.
 
 ## P1. Descarga por HTTPS
 
@@ -216,20 +216,28 @@ La cuenta temporal y sus permisos se eliminaron, y se comprobó.
 | FR-022 | 2026-12-29 | Los certificados no cambian de clase | Cumple en la regla aplicada | La regla solo alcanza a `comprobantes/` |
 | FR-023, SC-012 | 2026-12-29 | Un comprobante en Coldline se descarga igual | Cumple | `X-Document-Source: bucket`. SHA-256 en el origen y en la descarga: `40375e72fe56aa7ee5a38c8f8a2b55d8bec769335c15a01bf6201ad2f36bec3c` |
 | FR-024 | 2026-12-29 | Un comprobante en Coldline no se puede borrar antes de 5 años | Cumple | Borrado rechazado: retención hasta el 2031-12-30 |
-| FR-022, FR-024, SC-013 | 2026-12-30 | El cambio automático no altera la fecha de conservación ni alcanza a los certificados | **Pendiente** | Bucket temporal, que se revisa el 2026-12-30 |
+| FR-022, FR-024, SC-013 | 2026-12-30 | El cambio automático no altera la fecha de conservación ni alcanza a los certificados | Cumple | En el [bucket temporal](#bucket-temporal), el comprobante pasó de `STANDARD` a `COLDLINE` a las 05:23:53 UTC (00:23:53, UTC-5), por la regla y sin intervención. El certificado sigue en `STANDARD`. En ambos, la versión, el MD5 y la fecha de conservación no cambiaron |
 
 ### Bucket temporal
 
-Tiene la misma regla con edad 0, versionado y una retención de 7 días sin bloquear. Estado inicial, el 2026-12-29:
+Tenía la misma regla con edad 0, versionado y una retención de 7 días sin bloquear. Estado inicial, el 2026-12-29, y final,
+el 2026-12-30:
 
 | Campo | `comprobantes/p11.pdf` | `certificados/p11.pdf` |
 |---|---|---|
-| Clase | `STANDARD` | `STANDARD` |
-| Versión | `1798552232652339` | `1798552235625781` |
+| Clase inicial | `STANDARD` | `STANDARD` |
+| Clase final | **`COLDLINE`**, desde el 2026-12-30 05:23:53 (UTC) | `STANDARD` |
+| Versión, sin cambios | `1798552232652339` | `1798552235625781` |
 | Creación (UTC) | 2026-12-29 13:50:32 | 2026-12-29 13:50:35 |
-| Conservación hasta (UTC) | 2027-01-05 13:50:32 | 2027-01-05 13:50:35 |
+| Conservación hasta (UTC), sin cambios | 2027-01-05 13:50:32 | 2027-01-05 13:50:35 |
+| MD5, sin cambios | `WWDW2MBYAV8blBVHa6uYsw==` | `WWDW2MBYAV8blBVHa6uYsw==` |
 
-Se espera que solo cambie la clase del comprobante, a `COLDLINE`, y que lo demás siga igual.
+Los dos PDF tenían el mismo contenido. El MD5 inicial se leyó el 2026-12-29 a las 22:14 (UTC-5), antes del cambio de clase.
+
+**Límite**: con edad 0, la prueba demuestra el cambio automático, pero no el plazo de 90 días. Ese plazo solo se comprueba en
+la regla aplicada a `dev`.
+
+El bucket se eliminó después de la revisión, retirando antes la retención.
 
 ## P12. Registro de accesos
 
@@ -309,7 +317,6 @@ Los 18 son todos los que creó el pipeline: 17 de la línea base y la configurac
 Quedan, porque no los administra Terraform:
 
 - El bucket de estado, las identidades con sus roles, la federación con GitHub y el certificado, que crea el bootstrap.
-- El bucket temporal de P11, hasta su revisión del 2026-12-30.
 - Los documentos de prueba, en borrado temporal durante 7 días, con un cobro mínimo.
 
 **Volver a crear el ambiente**: `documents_deletable` vuelve a `false`, para que un despliegue nuevo proteja los documentos.
@@ -331,7 +338,7 @@ Cambios hechos fuera del pipeline, desde el equipo del autor y con su aprobació
 | Cuentas de servicio temporales | P2, P9 y P12 | Eliminadas, con sus permisos |
 | Eliminación manual de la VM | P4, caso B | Es la falla que se prueba. El grupo la reconstruyó |
 | Reemplazo planeado con `recreate-instances`, a las 10:12:44 (UTC-5) | P4, caso C | Terminado. El grupo reconstruyó la VM con la misma plantilla |
-| Bucket temporal | P11 | **Sigue activo**. Se elimina después de la revisión del 2026-12-30 |
+| Bucket temporal | P11 | Eliminado el 2026-12-30, después de la revisión y de retirar la retención |
 
 El registro de actividad de administración de Google Cloud guarda estos cambios. El script del bootstrap se revisó en los
 pull requests 1 y 3.
