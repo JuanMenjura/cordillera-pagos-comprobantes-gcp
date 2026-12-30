@@ -92,13 +92,17 @@ Precios de lista en `us-central1`, consultados el 2026-12-29 en
 
 | Componente | USD al mes | Base |
 |---|---|---|
-| Línea base | 82 | [Plan de la línea base](../001-servicio-comprobantes/plan.md#costo-estimado), con los precios principales confirmados en la calculadora |
+| Línea base | 97,39 | [Plan de la línea base](../001-servicio-comprobantes/plan.md#costo-estimado), con los precios principales confirmados en la calculadora. Incluye USD 17,70 de salida a internet, que la calculadora no cuenta |
 | Cambio de clase, desde el día 90 | 2,40 | 120.000 comprobantes al mes, USD 0,02 por cada 1.000 |
-| Registro de accesos | 0 | Cerca de 0,7 GiB al mes, con unas 12.000 entradas por día de 2 KB, supuestas. Los primeros 50 GiB por proyecto no se cobran |
-| **Total** | **Unos 85** | Límite: 150 |
+| Registro de accesos | 0 | Cerca de 0,64 GiB al mes, estimado: 12.000 entradas por día, supuestas, de 1,9 KB, medidos en [P13](../../docs/resultados.md#p13-costo-del-registro). Los primeros 50 GiB por proyecto no se cobran |
+| **Total** | **99,79, unos 100** | Límite: 150 |
 
 Con 5 años de documentos, el almacenamiento baja de unos USD 35 a unos USD 14 al mes, incluido el cambio de clase, y
-el total pasa de unos USD 116 a unos USD 95. Supone 1,5 TB de comprobantes y 0,25 TB de certificados.
+el total pasa de unos USD 132 a unos USD 111. Supone 1,5 TB de comprobantes y 0,25 TB de certificados.
+
+**En marzo**, con descargas al triple, se suman unos USD 37. El mes cuesta unos USD 137 al inicio y **unos USD 148 con 5 años de
+documentos, casi sin margen** frente al límite de 150. Antes de llegar a ese volumen hay que medir las descargas reales (S14)
+y revisar el costo con Finanzas.
 
 El ahorro no es inmediato: los PDF son pequeños y cada uno tarda cerca de 7 meses en Coldline en recuperar el costo
 de su cambio de clase.

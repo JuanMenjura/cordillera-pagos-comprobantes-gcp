@@ -48,11 +48,11 @@ diferencia detiene la integración.
 
 **Objetivo**: cada requisito tiene evidencia en `docs/resultados.md`.
 
-- [ ] T077 [P] [US2] El 2026-12-30, revisar los dos PDF del bucket temporal y después borrarlo, según los pasos 6 y 7 de P11 en `specs/002-archivado-y-auditoria/quickstart.md`. Aprobación (FR-022, FR-024)
+- [X] T077 [P] [US2] El 2026-12-30, revisar los dos PDF del bucket temporal y después borrarlo, según los pasos 6 y 7 de P11 en `specs/002-archivado-y-auditoria/quickstart.md`. Aprobación (FR-022, FR-024)
 - [X] T078 [P] [US2] Correr los pasos 1 a 4 de P11 sobre `dev`, según `specs/002-archivado-y-auditoria/quickstart.md`. Aprobación (FR-021 a FR-024)
-- [ ] T079 [P] [US1] Correr P12 de `specs/002-archivado-y-auditoria/quickstart.md` y eliminar la cuenta temporal. Aprobación (FR-025, FR-026, FR-027)
-- [ ] T080 [US3] Correr P13 con las horas de registro disponibles antes de destruir el ambiente, y anotar el costo, declarado como estimado, en `specs/002-archivado-y-auditoria/plan.md` (FR-029)
-- [ ] T081 Registrar P9 a P13 en `docs/resultados.md`, sin correos, y publicar los resultados con un pull request. Aprobación
+- [X] T079 [P] [US1] Correr P12 de `specs/002-archivado-y-auditoria/quickstart.md` y eliminar la cuenta temporal. Aprobación (FR-025, FR-026, FR-027)
+- [X] T080 [US3] Correr P13 con las horas de registro disponibles antes de destruir el ambiente, y anotar el costo, declarado como estimado, en `specs/002-archivado-y-auditoria/plan.md` (FR-029)
+- [X] T081 Registrar P9 a P13 en `docs/resultados.md`, sin correos, y publicar los resultados con un pull request. Aprobación
 
 **Verificación**: P9 a P13 tienen resultado, aunque sea "sin observar", y no quedan recursos temporales.
 

@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-28
 
-**Estado**: Borrador
+**Estado**: Implementada
 
 **Solicitud**: Reemplazar el servidor único de comprobantes por un servicio con dirección estable,
 documentos protegidos, reemplazo rápido del servidor y cambios revisados.
@@ -286,6 +286,7 @@ El recurso que cumple cada requisito se asigna en el plan.
 | S7 | La mayoría de las descargas son de los últimos 7 días, salvo los certificados en marzo | Registros de descarga actuales |
 | S8 | Los comprobantes y los certificados se guardan separados por tipo y por fecha | Revisar la configuración del software |
 | S9 | El software del proveedor decide qué comercio ve cada documento. En producción, la lectura desde la copia respeta esa autorización. El servidor de prueba no la implementa y solo maneja archivos de prueba | Confirmar con el proveedor |
+| S14 | Unas 500.000 descargas al mes de 200 KB: cerca de 100 GB al mes y unas 125 descargas por comercio. Los comercios están en Suramérica y en marzo las descargas se triplican | Conteo de descargas, bytes entregados y país de origen en los registros del servidor actual, en un mes normal y en marzo |
 
 ## Limitaciones
 

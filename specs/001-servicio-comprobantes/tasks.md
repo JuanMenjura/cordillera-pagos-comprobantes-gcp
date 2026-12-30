@@ -70,7 +70,7 @@ cuál sirve cada tarea, porque la red, el bucket y la VM sirven a varias.
 - [X] T030 [US2] Dar a la identidad de la VM solo creación y lectura de objetos en `modules/receipt_service/storage.tf`. Declarar `vm_service_account_email` en `modules/receipt_service/variables.tf` y conectarla desde `environments/dev/` (FR-008)
 - [X] T031 [US2] Crear `modules/receipt_service/outputs.tf` y `environments/dev/outputs.tf` con `documents_bucket` (FR-007)
 - [X] T032 [US6] Crear `.github/workflows/destroy.yml`, manual, con plan de destrucción guardado y aprobación. Debe fallar si `documents_deletable` es `false` (FR-016, FR-018)
-- [ ] T033 [US5] Publicar la rama y revisar en el pull request el plan de `.github/workflows/pull-request.yml`: retención de 1827 días y ningún permiso de borrado para la VM. Aprobación (FR-015)
+- [X] T033 [US5] Publicar la rama y revisar en el pull request el plan de `.github/workflows/pull-request.yml`: retención de 1827 días y ningún permiso de borrado para la VM. Aprobación (FR-015)
 
 **Verificación**: las verificaciones siguen en verde, con cada excepción de Checkov justificada.
 
@@ -83,13 +83,13 @@ cuál sirve cada tarea, porque la red, el bucket y la VM sirven a varias.
 - [X] T036 [US3] Agregar a `modules/receipt_service/files/server.py` la lectura desde el bucket cuando el documento no está en disco, según D15 (FR-014)
 - [X] T037 [P] [US2] Crear `modules/receipt_service/files/sync_documents.sh`: cada minuto, carpetas con archivos modificados en la última hora; cada hora, todas las del disco. Omitir lo modificado en el último minuto y no reemplazar objetos, según D5 (`data-model.md`, `Documento.Contenido` y `Copia conservada.Fecha de copia`) (FR-006, FR-009)
 - [X] T038 [P] [US2] Crear `modules/receipt_service/files/prune_documents.py`: retirar lo que supera `local_retention_days` solo si la copia coincide (`data-model.md`, `Copia conservada.MD5`), según D15 (FR-020)
-- [ ] T039 [US3] Crear `modules/receipt_service/files/startup.sh`, que instala la aplicación y los temporizadores de systemd sin descargar paquetes (FR-006, FR-011, FR-020)
-- [ ] T040 [US3] Crear la plantilla de la VM en `modules/receipt_service/compute.tf`: tipo de máquina, imagen, disco, identidad, sin IP externa y con OS Login. Comprobar que las etiquetas de costo llegan a la VM y a su disco (FR-004, FR-005)
+- [X] T039 [US3] Crear `modules/receipt_service/files/startup.sh`, que instala la aplicación y los temporizadores de systemd sin descargar paquetes (FR-006, FR-011, FR-020)
+- [X] T040 [US3] Crear la plantilla de la VM en `modules/receipt_service/compute.tf`: tipo de máquina, imagen, disco, identidad, sin IP externa y con OS Login. Comprobar que las etiquetas de costo llegan a la VM y a su disco (FR-004, FR-005)
 - [X] T041 [US3] Agregar a `modules/receipt_service/compute.tf` la verificación de estado sobre `/health` para el autohealing (FR-011, FR-012)
 - [X] T042 [US3] Agregar a `modules/receipt_service/compute.tf` el grupo administrado de tamaño 1, con RECREATE, sin instancia adicional y con autohealing, según D2 y D3 (FR-011, FR-012, FR-013)
 - [X] T043 [US3] Agregar `instance_group` a `modules/receipt_service/outputs.tf` y a `environments/dev/outputs.tf`, y las entradas de la VM a `modules/receipt_service/variables.tf`, y conectarlas desde `environments/dev/` (FR-011)
 - [X] T044 [US1] Probar `modules/receipt_service/files/server.py` en local contra cada respuesta del [contrato HTTP](./contracts/http.md) que no depende del bucket (FR-001)
-- [ ] T045 [US5] Publicar la rama y revisar en el pull request el plan de `.github/workflows/pull-request.yml`: una sola VM, sin IP externa. Aprobación (FR-015)
+- [X] T045 [US5] Publicar la rama y revisar en el pull request el plan de `.github/workflows/pull-request.yml`: una sola VM, sin IP externa. Aprobación (FR-015)
 
 **Verificación**: las rutas inválidas responden `404` en local y las verificaciones siguen en verde.
 
@@ -102,7 +102,7 @@ cuál sirve cada tarea, porque la red, el bucket y la VM sirven a varias.
 - [X] T048 [US1] Agregar a `modules/receipt_service/load_balancer.tf` el proxy HTTPS con el certificado referenciado por nombre y una política que exige TLS 1.2 o superior (FR-003)
 - [X] T049 [US1] Agregar a `modules/receipt_service/load_balancer.tf` la regla de reenvío, solo en el puerto 443 (FR-001, FR-003)
 - [X] T050 [US1] Agregar `service_ip` a `modules/receipt_service/outputs.tf` y a `environments/dev/outputs.tf`, y `certificate_name` a `modules/receipt_service/variables.tf`, y conectarla desde `environments/dev/` (FR-002)
-- [ ] T051 [US5] Publicar la rama y revisar en el pull request el plan de `.github/workflows/pull-request.yml`: plan completo, con el puerto 443 como único publicado y TLS 1.2 como mínimo. Aprobación (FR-015)
+- [X] T051 [US5] Publicar la rama y revisar en el pull request el plan de `.github/workflows/pull-request.yml`: plan completo, con el puerto 443 como único publicado y TLS 1.2 como mínimo. Aprobación (FR-015)
 
 **Verificación**: las verificaciones siguen en verde.
 
@@ -110,9 +110,9 @@ cuál sirve cada tarea, porque la red, el bucket y la VM sirven a varias.
 
 **Objetivo**: primer apply, siempre por el pipeline.
 
-- [ ] T052 [US5] Marcar el pull request como listo y revisar el plan completo que publica `.github/workflows/pull-request.yml`. Aprobación (FR-015)
+- [X] T052 [US5] Marcar el pull request como listo y revisar el plan completo que publica `.github/workflows/pull-request.yml`. Aprobación (FR-015)
 - [X] T053 [US5] Integrar sin squash, aprobar el apply de `.github/workflows/deploy.yml` y registrar la hora de integración y la de la primera respuesta de `/health`. Integración: 2026-12-29, 08:00:18 (UTC-5). La primera respuesta de `/health` no se cronometró. Aprobación (FR-015, FR-016, FR-018)
-- [ ] T054 [US5] Si el apply falla al crear un recurso, corregirlo en `modules/receipt_service/` con un pull request aparte y repetir la aprobación. Aprobación (FR-015, FR-016)
+- [X] T054 [US5] Si el apply falla al crear un recurso, corregirlo en `modules/receipt_service/` con un pull request aparte y repetir la aprobación. **No aplicó**: ningún apply falló. Aprobación (FR-015, FR-016)
 
 **Verificación**: `https://<IP>/health` responde `200`.
 
@@ -126,11 +126,12 @@ cuál sirve cada tarea, porque la red, el bucket y la VM sirven a varias.
 - [X] T058 [US2] Ejecutar P3 y anotar el resultado en `docs/resultados.md` (FR-006, FR-007, FR-008, FR-009, FR-010)
 - [X] T059 [US3] Ejecutar P4 en sus dos casos, aplicación detenida y VM eliminada, medir el corte de cada uno y anotar el resultado en `docs/resultados.md`. Aprobación (FR-002, FR-011, FR-012, FR-013, FR-014)
 - [X] T060 [US2] Ejecutar P5 y anotar el resultado en `docs/resultados.md` (FR-020)
-- [ ] T061 [US5] Ejecutar P6 con dos pull requests, uno para un cambio de plantilla en `modules/receipt_service/compute.tf` y otro que solo toque documentos, y anotar el resultado en `docs/resultados.md`. Aprobación (FR-013, FR-015, FR-016, FR-017)
+- [ ] T061 [US5] Ejecutar P6 con dos pull requests, uno para un cambio de plantilla en `modules/receipt_service/compute.tf` y otro que solo toque documentos, y anotar el resultado en `docs/resultados.md`. **En parte**: el cambio de solo documentos se comprobó con el pull request 4, y la aprobación y el plan guardado, con el 2 y el 3. Falta el cambio de plantilla: el autor decidió no abrir un pull request solo para la prueba, y el ambiente ya se destruyó. Aprobación (FR-013, FR-015, FR-016, FR-017)
 - [X] T062 [US6] Calcular P7 con el tiempo de T009, el de T025 y el del primer despliegue (T053), y anotar el total y la espera de aprobación en `docs/resultados.md`. Si hubo correcciones (T054), indicar que la medición no es limpia (FR-018)
 - [X] T063 [US6] Confirmar los precios en la calculadora de Google Cloud, según P8, y actualizar `specs/001-servicio-comprobantes/plan.md` (FR-019)
 - [X] T064 Completar `README.md`: propósito, arquitectura, despliegue, segundo ambiente, resultados, costo, limitaciones y destrucción (FR-018, FR-019)
-- [ ] T065 [US5] Abrir e integrar el pull request con `docs/resultados.md`, `README.md` y el costo confirmado. Aprobación (FR-015, FR-017)
+- [X] T065 [US5] Abrir e integrar el pull request con `docs/resultados.md`, `README.md` y el costo confirmado. Aprobación (FR-015, FR-017)
+- [X] T082 [US5] Agregar al job `static-checks` de `.github/workflows/pull-request.yml` un paso que ejecute las pruebas locales con `python3 -m unittest discover -s tests`. Se marca cuando el paso pase en un pull request (FR-015)
 
 **Verificación**: cada requisito tiene un resultado con evidencia en `main`.
 
@@ -138,8 +139,8 @@ cuál sirve cada tarea, porque la red, el bucket y la VM sirven a varias.
 
 **Objetivo**: retirar el ambiente. Esta fase no empieza hasta que el autor la pida.
 
-- [ ] T066 [US6] Integrar `documents_deletable = true` en `environments/dev/terraform.tfvars`. Solo a pedido del autor. Aprobación (FR-018)
-- [ ] T067 [US6] Ejecutar `.github/workflows/destroy.yml` y comprobar que no quedan recursos, salvo los objetos en borrado temporal. Solo a pedido del autor. Aprobación (FR-019)
+- [X] T066 [US6] Integrar `documents_deletable = true` en `environments/dev/terraform.tfvars`. Solo a pedido del autor. Aprobación (FR-018)
+- [X] T067 [US6] Ejecutar `.github/workflows/destroy.yml` y comprobar que no quedan recursos, salvo los objetos en borrado temporal. Solo a pedido del autor. Aprobación (FR-019)
 
 **Verificación**: no quedan VM, balanceador, IP ni bucket de documentos.
 
@@ -154,6 +155,7 @@ cuál sirve cada tarea, porque la red, el bucket y la VM sirven a varias.
 - T030 depende de T005, porque usa la identidad de la VM.
 - T065 depende de T056 a T064.
 - T066 y T067 dependen de T065 y del pedido del autor.
+- T082 depende de T021. Su número sigue a los de la funcionalidad 002, porque se agregó en el cierre.
 
 ### Historias
 
@@ -163,7 +165,7 @@ cuál sirve cada tarea, porque la red, el bucket y la VM sirven a varias.
 | US2. Conservar documentos | T027, T028, T030, T031, T037, T038 | T058, T060 |
 | US3. Reemplazar el servidor | T034, T036, T039 a T043 | T059 |
 | US4. Impedir el acceso directo | T005, T015 a T017 | T057 |
-| US5. Revisar cada cambio | T003, T004, T019 a T026, T033, T045, T051, T052 a T054, T065 | T061 |
+| US5. Revisar cada cambio | T003, T004, T019 a T026, T033, T045, T051, T052 a T054, T065, T082 | T061 |
 | US6. Reconstruir con presupuesto | T029, T032, T066, T067 | T062, T063 |
 
 ### Trabajo en paralelo

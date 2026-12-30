@@ -2,7 +2,7 @@
 
 | Workflow | Se activa con | Identidad | Resultado |
 |---|---|---|---|
-| `pull-request.yml` | Pull request hacia `main` | Plan, lectura | Formato, validación, TFLint, Checkov y plan como comentario |
+| `pull-request.yml` | Pull request hacia `main` | Plan, lectura | Formato, validación, pruebas locales, TFLint, Checkov y plan como comentario |
 | `deploy.yml` | Integración en `main` | Plan y luego apply | Plan guardado, aprobación y apply de ese archivo |
 | `destroy.yml` | Ejecución manual desde `main` | Plan y luego apply | Plan de destrucción guardado, aprobación y destrucción |
 

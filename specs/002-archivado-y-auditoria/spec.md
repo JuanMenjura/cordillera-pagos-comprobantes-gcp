@@ -4,7 +4,7 @@
 
 **Creada**: 2026-12-29
 
-**Estado**: Borrador
+**Estado**: Implementada
 
 **Solicitud** (Cumplimiento): "los comprobantes con más de 90 días pasan a una clase de almacenamiento más
 económica y todo acceso al almacenamiento queda registrado".
