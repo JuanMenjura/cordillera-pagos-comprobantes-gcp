@@ -131,7 +131,7 @@ cuál sirve cada tarea, porque la red, el bucket y la VM sirven a varias.
 - [X] T063 [US6] Confirmar los precios en la calculadora de Google Cloud, según P8, y actualizar `specs/001-servicio-comprobantes/plan.md` (FR-019)
 - [X] T064 Completar `README.md`: propósito, arquitectura, despliegue, segundo ambiente, resultados, costo, limitaciones y destrucción (FR-018, FR-019)
 - [X] T065 [US5] Abrir e integrar el pull request con `docs/resultados.md`, `README.md` y el costo confirmado. Aprobación (FR-015, FR-017)
-- [ ] T082 [US5] Agregar al job `static-checks` de `.github/workflows/pull-request.yml` un paso que ejecute las pruebas locales con `python3 -m unittest discover -s tests`. Se marca cuando el paso pase en un pull request (FR-015)
+- [X] T082 [US5] Agregar al job `static-checks` de `.github/workflows/pull-request.yml` un paso que ejecute las pruebas locales con `python3 -m unittest discover -s tests`. Se marca cuando el paso pase en un pull request (FR-015)
 
 **Verificación**: cada requisito tiene un resultado con evidencia en `main`.
 
